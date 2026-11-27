@@ -1,155 +1,213 @@
-// content/texto_base_u04.js
+// content/texto_base_u04.js — Unidad 4: Asincronía y Consumo de APIs (Axios)
 
-const pag_texto_base_u04 = `
-<div class="bg-white min-h-screen p-8 md:p-16 text-slate-800 animate-in fade-in duration-700">
-    
-    <header class="mb-20">
-        <span class="text-amber-600 font-black uppercase text-xs tracking-[0.3em] flex items-center gap-2">
-            <i class="fas fa-cubes text-lg"></i> TEXTO BASE / UNIDAD 4
-        </span>
-        <h1 class="text-5xl md:text-6xl font-black text-[#003366] tracking-tighter uppercase leading-none mt-2">
-            PARADIGMA POO:<br>
-            <span class="text-amber-600">CLASES E INSTANCIAS</span>
-        </h1>
-        <p class="mt-6 text-xl text-slate-500 font-light max-w-3xl">
-            Dejar atrás la programación secuencial para modelar el mundo real. En esta unidad dominarás los pilares esenciales de la Programación Orientada a Objetos (POO), aprendiendo a estructurar planos lógicos y a gestionar el nacimiento de objetos en el sistema.
-        </p>
-        <div class="h-2 w-24 bg-amber-600 mt-8"></div>
-    </header>
+const pag_texto_base_u04 = (() => {
+const C = '#a78bfa'; // violeta
+let n = 0;
+const s = (tag, titulo, html) => ui.slide({ n: ++n, tag, titulo, color: C, html });
 
-    <div class="max-w-5xl space-y-20">
+// Diagrama petición / respuesta
+const flujo = `
+<div class="grid md:grid-cols-[1fr_auto_1fr] items-center gap-4 rounded-2xl bg-slate-50 border border-slate-100 p-6">
+  <div class="text-center p-6 rounded-2xl bg-white shadow-sm">
+    <i class="fas fa-laptop-code text-4xl text-[#00aaff] mb-3"></i>
+    <p class="font-black text-[#003366]">Cliente (tu app)</p>
+    <p class="text-xs text-slate-500">Navegador + JavaScript</p>
+  </div>
+  <div class="flex flex-col gap-3 text-xs font-mono">
+    <span class="px-3 py-2 rounded-lg bg-violet-100 text-violet-800">GET /api/productos <i class="fas fa-arrow-right ml-1"></i></span>
+    <span class="px-3 py-2 rounded-lg bg-emerald-100 text-emerald-800"><i class="fas fa-arrow-left mr-1"></i> 200 OK + JSON</span>
+  </div>
+  <div class="text-center p-6 rounded-2xl bg-white shadow-sm">
+    <i class="fas fa-server text-4xl text-violet-500 mb-3"></i>
+    <p class="font-black text-[#003366]">Servidor (API REST)</p>
+    <p class="text-xs text-slate-500">Base de datos + lógica</p>
+  </div>
+</div>`;
 
-        <section>
-            <h3 class="text-3xl font-black text-[#003366] uppercase border-b-2 border-slate-100 pb-2 mb-6">
-                1. Ventajas del Paradigma POO sobre la Metodología Clásica
-            </h3>
-            <p class="text-lg text-slate-600 leading-relaxed mb-6">
-                En los módulos anteriores, el software se concebía como una secuencia lineal de instrucciones y funciones sueltas que mutaban variables globales de forma desordenada. El paradigma de la **Programación Orientada a Objetos (POO)** revoluciona este enfoque organizando el código en unidades compactas, autónomas e interconectadas llamadas **Objetos**.
-            </p>
-            <p class="text-base text-slate-600 leading-relaxed mb-8">
-                Este salto arquitectónico aporta ventajas fundamentales e indispensables para mitigar la rigidez en sistemas corporativos de gran escala:
-            </p>
+return ui.pagina(
+ui.portada({
+    unidad: 4, icono: 'fas fa-plug', color: C, horas: '24',
+    titulo: 'Asincronía y', destacado: 'Consumo de APIs',
+    intro: 'Una aplicación real no guarda sus datos en el código: los <strong>pide a un servidor</strong>. En esta unidad conectarás tu interfaz con APIs REST usando <code>fetch</code>, <code>async/await</code> y la librería <strong>Axios</strong>.',
+    objetivos: [
+        'Explicar la diferencia entre código síncrono y asíncrono',
+        'Entender HTTP, los verbos REST y los códigos de estado',
+        'Consumir APIs con fetch y promesas',
+        'Escribir código asíncrono legible con async/await',
+        'Usar Axios para GET, POST, PUT y DELETE',
+        'Mostrar estados de carga, error y vacío en la interfaz'
+    ]
+}) +
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="p-6 bg-slate-50 border-l-4 border-amber-500 rounded-r-2xl shadow-sm">
-                    <h4 class="font-black text-slate-800 uppercase text-sm mb-2"><i class="fas fa-eye-slash mr-2 text-amber-600"></i>Abstracción Lógica</h4>
-                    <p class="text-xs text-slate-500 leading-relaxed">
-                        Capacidad de aislar y extraer únicamente las características y comportamientos esenciales de un objeto del mundo real que son relevantes para el software, descartando los detalles e implementaciones complejas innecesarias.
-                    </p>
-                </div>
-                <div class="p-6 bg-slate-50 border-l-4 border-[#003366] rounded-r-2xl shadow-sm">
-                    <h4 class="font-black text-slate-800 uppercase text-sm mb-2"><i class="fas fa-shield-halved mr-2 text-blue-600"></i>Encapsulamiento Oculto</h4>
-                    <p class="text-xs text-slate-500 leading-relaxed">
-                        Mecanismo restrictivo que empaqueta los datos (atributos) y los métodos dentro de una misma estructura, ocultando su estado interno frente a modificaciones externas accidentales mediante modificadores de acceso.
-                    </p>
-                </div>
-            </div>
-        </section>
+s('Concepto', 'Síncrono vs. asíncrono', `
+    ${ui.lead('Pedir datos a un servidor puede tardar segundos. Si JavaScript se detuviera a esperar, la página quedaría congelada. Por eso esas tareas son <strong>asíncronas</strong>.')}
+    ${ui.cards([
+        { icono: 'fas fa-person-walking', titulo: 'Síncrono', texto: 'Como hacer fila en el banco: nadie avanza hasta que el de adelante termine. Cada línea espera a la anterior.' },
+        { icono: 'fas fa-utensils', titulo: 'Asíncrono', texto: 'Como pedir en un restaurante: haces tu pedido, sigues conversando y te avisan cuando la comida está lista.' },
+        { icono: 'fas fa-rotate', titulo: 'Event Loop', texto: 'Es el "mesero" de JavaScript: atiende el código principal y, cuando una tarea asíncrona termina, ejecuta su respuesta.' }
+    ])}
+    ${ui.code(`
+console.log('1. Pido los productos');
 
-        <section>
-            <h3 class="text-3xl font-black text-[#003366] uppercase border-b-2 border-slate-100 pb-2 mb-6">
-                2. Anatomía de Planos y Entidades: Clases e Instancias
-            </h3>
-            <p class="text-lg text-slate-600 leading-relaxed mb-8">
-                Para comprender la POO a nivel de ingeniería de software, debemos trazar una línea divisoria técnica e inquebrantable entre los planos de diseño y los elementos tangibles en la memoria RAM de la computadora:
-            </p>
+setTimeout(() => {
+  console.log('3. ¡Llegaron los productos!');
+}, 2000);
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="p-6 bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-                    <h5 class="font-black text-amber-600 uppercase text-sm mb-2 italic">La Clase (El Plano Arquitectónico)</h5>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        Es un molde, plantilla o esquema conceptual abstracto. Define de forma estática qué propiedades (atributos) y qué acciones (métodos) poseerán todos los objetos que se construyan a partir de ella. No consume espacio real de variables en el Heap durante la compilación.
-                    </p>
-                </div>
+console.log('2. Mientras tanto, la página sigue respondiendo');
 
-                <div class="p-6 bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-                    <h5 class="font-black text-blue-600 uppercase text-sm mb-2 italic">El Objeto o Instancia (La Construcción Real)</h5>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        Es la entidad física y concreta nacida a partir de una clase. Posee una identidad única y valores específicos asignados a sus atributos. Al crearse, **ocupa un espacio físico y dinámico indexado dentro del Heap de la memoria RAM**.
-                    </p>
-                </div>
-            </div>
-        </section>
+// Orden en consola: 1 → 2 → 3`)}
+`) +
 
-        <section>
-            <h3 class="text-3xl font-black text-[#003366] uppercase border-b-2 border-slate-100 pb-2 mb-6">
-                3. Implementación Estructural de Clases en C++
-            </h3>
-            <p class="text-lg text-slate-600 leading-relaxed mb-6">
-                En lenguajes avanzados como C++, una clase se compone de secciones estrictas de acceso. A continuación, analizamos un código de laboratorio diseñado para **Code::Blocks** que ejemplifica el encapsulamiento de datos de un Personaje base para nuestro simulador interactivo:
-            </p>
+s('Protocolo', 'HTTP y APIs REST', `
+    ${flujo}
+    <p>Una <strong>API REST</strong> expone recursos (productos, usuarios, pedidos) en URLs llamadas <em>endpoints</em>. El <strong>verbo HTTP</strong> indica qué acción realizar:</p>
+    ${ui.tabla(['Verbo', 'Acción (CRUD)', 'Ejemplo de endpoint'], [
+        ['<span class="font-mono font-bold text-emerald-600">GET</span>', 'Leer', '<code>GET /productos</code> · <code>GET /productos/7</code>'],
+        ['<span class="font-mono font-bold text-sky-600">POST</span>', 'Crear', '<code>POST /productos</code> (datos en el cuerpo)'],
+        ['<span class="font-mono font-bold text-amber-600">PUT / PATCH</span>', 'Actualizar', '<code>PUT /productos/7</code>'],
+        ['<span class="font-mono font-bold text-rose-600">DELETE</span>', 'Eliminar', '<code>DELETE /productos/7</code>']
+    ])}
+    ${ui.cards([
+        { icono: 'fas fa-circle-check', titulo: '2xx — Éxito', texto: '<code>200 OK</code>, <code>201 Created</code>. Todo salió bien.' },
+        { icono: 'fas fa-user-xmark', titulo: '4xx — Error del cliente', texto: '<code>400</code> datos inválidos, <code>401</code> sin autorización, <code>404</code> no existe.' },
+        { icono: 'fas fa-server', titulo: '5xx — Error del servidor', texto: '<code>500</code>: el servidor falló. No es culpa de tu código frontend.' }
+    ])}
+    ${ui.tip('Para practicar sin backend propio usa APIs públicas gratuitas: <a class="text-sky-600 underline" href="https://jsonplaceholder.typicode.com" target="_blank">JSONPlaceholder</a> (datos de prueba) o <a class="text-sky-600 underline" href="https://pokeapi.co" target="_blank">PokeAPI</a>.')}
+`) +
 
-            <div class="bg-slate-900 rounded-2xl shadow-2xl overflow-hidden font-mono text-sm text-slate-200 mb-8">
-                <div class="bg-slate-800 px-6 py-3 flex items-center justify-between border-b border-slate-700/50">
-                    <span class="text-xs text-slate-400 font-bold"><i class="fas fa-code mr-2"></i> laboratorio_clases.cpp</span>
-                    <div class="flex gap-1.5">
-                        <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-                        <span class="w-3 h-3 rounded-full bg-amber-500"></span>
-                        <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-                    </div>
-                </div>
-                <pre class="p-6 overflow-x-auto leading-relaxed text-xs md:text-sm bg-slate-950"><code><span class="text-purple-400">#include</span> <span class="text-emerald-400">&lt;iostream&gt;</span>
-<span class="text-purple-400">#include</span> <span class="text-emerald-400">&lt;string&gt;</span>
+s('Promesas', 'fetch y las promesas', `
+    ${ui.lead('Una <strong>promesa</strong> representa un valor que llegará en el futuro. Puede cumplirse (<code>then</code>) o fallar (<code>catch</code>).')}
+    ${ui.code(`
+fetch('https://jsonplaceholder.typicode.com/users')
+  .then(respuesta => {
+    if (!respuesta.ok) throw new Error(\`HTTP \${respuesta.status}\`);
+    return respuesta.json();          // convierte el JSON en objeto
+  })
+  .then(usuarios => {
+    console.log(\`Llegaron \${usuarios.length} usuarios\`);
+    console.log(usuarios[0].name);
+  })
+  .catch(error => console.error('Algo falló:', error.message))
+  .finally(() => console.log('Petición terminada'));`)}
+    ${ui.warn('<code>fetch</code> <strong>no</strong> lanza error con un 404 o un 500: solo falla si no hay conexión. Por eso hay que revisar <code>respuesta.ok</code> manualmente.')}
+`) +
 
-<span class="text-blue-400">class</span> <span class="text-yellow-400">EntidadSimulador</span> {
-<span class="text-purple-400">private:</span>
-    <span class="text-slate-500">// ATRIBUTOS ENCAPSULADOS: Nadie fuera de la clase puede mutar estos datos directamente</span>
-    std::string nombre;
-    <span class="text-blue-400">int</span> nivelEnergia;
+s('Sintaxis moderna', 'async / await + try / catch', `
+    ${ui.lead('<code>async/await</code> hace lo mismo que <code>.then()</code>, pero se lee de arriba hacia abajo, como código normal.')}
+    ${ui.code(`
+async function obtenerUsuarios() {
+  try {
+    const respuesta = await fetch('https://jsonplaceholder.typicode.com/users');
+    if (!respuesta.ok) throw new Error(\`HTTP \${respuesta.status}\`);
 
-<span class="text-purple-400">public:</span>
-    <span class="text-slate-500">// CONSTRUCTOR: Inicializa el objeto de forma segura al nacer</span>
-    <span class="text-yellow-400">EntidadSimulador</span>(std::string nom, <span class="text-blue-400">int</span> energia) {
-        nombre = nom;
-        nivelEnergia = energia;
-    }
+    const usuarios = await respuesta.json();
+    return usuarios;
+  } catch (error) {
+    console.error('No se pudo cargar:', error.message);
+    return [];
+  }
+}
 
-    <span class="text-slate-500">// MÉTODO PÚBLICO (Interfaz de Control)</span>
-    <span class="text-blue-400">void</span> <span class="text-yellow-400">mostrarEstado</span>() {
-        std::cout &lt;&lt; <span class="text-emerald-400">"Entidad: "</span> &lt;&lt; nombre &lt;&lt; <span class="text-emerald-400">" | Energia RAM: "</span> &lt;&lt; nivelEnergia &lt;&lt; <span class="text-emerald-400">"%\\n"</span>;
-    }
-};
+// Las funciones async SIEMPRE devuelven una promesa
+const usuarios = await obtenerUsuarios();   // (dentro de un módulo o función async)
 
-<span class="text-blue-400">int</span> <span class="text-yellow-400">main</span>() {
-    std::cout &lt;&lt; <span class="text-emerald-400">"====================================================\\n"</span>;
-    std::cout &lt;&lt; <span class="text-emerald-400">"INSTANCIACIÓN DE CLASES EN MEMORIA CON CODE::BLOCKS\\n"</span>;
-    std::cout &lt;&lt; <span class="text-emerald-400">"====================================================\\n"</span>;
+// Varias peticiones en paralelo
+const [posts, comentarios] = await Promise.all([
+  fetch('https://jsonplaceholder.typicode.com/posts').then(r => r.json()),
+  fetch('https://jsonplaceholder.typicode.com/comments').then(r => r.json())
+]);`)}
+    ${ui.quiz('¿Qué pasa si olvidas el <code>await</code> en <code>const usuarios = obtenerUsuarios()</code>?', '<code>usuarios</code> será una <strong>Promesa pendiente</strong> (<code>Promise {&lt;pending&gt;}</code>), no el arreglo. Al hacer <code>usuarios.length</code> obtendrás <code>undefined</code>.')}
+`) +
 
-    <span class="text-slate-500">// Instanciación en el Heap utilizando memoria dinámica y punteros</span>
-    <span class="text-yellow-400">EntidadSimulador</span>* entidad1 = <span class="text-purple-400">new</span> <span class="text-yellow-400">EntidadSimulador</span>(<span class="text-emerald-400">"Core_Processor"</span>, <span class="text-orange-400">95</span>);
-    
-    <span class="text-slate-500">// Acceso al método polimórfico a través del operador flecha (-&gt;)</span>
-    entidad1-&gt;<span class="text-yellow-400">mostrarEstado</span>();
-
-    <span class="text-slate-500">// Liberación de memoria imperativa obligatoria</span>
-    <span class="text-purple-400">delete</span> entidad1;
-
-    std::cout &lt;&lt; <span class="text-emerald-400">"====================================================\\n"</span>;
-    <span class="text-purple-400">return</span> <span class="text-orange-400">0</span>;
-}</code></pre>
-            </div>
-        </section>
-
-        <section class="bg-gradient-to-br from-slate-900 to-slate-700 p-8 md:p-12 rounded-[2rem] shadow-2xl text-white relative overflow-hidden">
-            <i class="fas fa-circle-nodes absolute -right-10 -bottom-10 text-white/5 text-[20rem] transform -rotate-12"></i>
-            <div class="relative z-10">
-                <h3 class="text-3xl font-black uppercase text-amber-400 mb-6">Ciclo de Vida del Objeto y Reusabilidad</h3>
-                <p class="text-lg text-slate-200 leading-relaxed mb-8">
-                    Como ingenieros de sistemas, el dominio de la POO nos exige rastrear de forma milimétrica el ciclo de vida de cada instancia. Un objeto nace al invocarse el método **Constructor** (asignando variables en el Heap), interactúa de manera modular enviando y recibiendo mensajes con otros componentes del sistema, y muere liberando sus bytes mediante rutinas controladas. El diseño ordenado y la abstracción previenen la duplicidad redundante de código fuente corporativo.
-                </p>
-                <div class="grid md:grid-cols-2 gap-4 font-mono text-xs text-slate-300">
-                    <div class="flex items-center gap-4 bg-white/10 p-4 rounded-xl border border-white/20">
-                        <span class="bg-amber-500 text-black w-8 h-8 rounded-full flex items-center justify-center font-bold">1</span>
-                        <p>Abstraer las clases e identificar sus relaciones complejas.</p>
-                    </div>
-                    <div class="flex items-center gap-4 bg-white/10 p-4 rounded-xl border border-white/20">
-                        <span class="bg-amber-500 text-black w-8 h-8 rounded-full flex items-center justify-center font-bold">2</span>
-                        <p>Generalizar comportamientos comunes para reusar código.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
+s('Librería', 'Axios: el cliente HTTP profesional', `
+    ${ui.lead('Axios simplifica el consumo de APIs: convierte el JSON automáticamente, lanza error con los 4xx/5xx y permite configurar una URL base.')}
+    <div class="grid md:grid-cols-2 gap-4">
+        ${ui.code(`npm install axios`, 'terminal', 'bash')}
+        ${ui.code(`<script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>`, 'o por CDN', 'html')}
     </div>
-</div>
-`;
+    ${ui.code(`
+import axios from 'axios';
+
+// Instancia con configuración común (buena práctica)
+const api = axios.create({
+  baseURL: 'https://jsonplaceholder.typicode.com',
+  timeout: 5000
+});
+
+// GET — leer
+const { data: posts } = await api.get('/posts', { params: { userId: 1 } });
+
+// POST — crear
+const { data: nuevo } = await api.post('/posts', {
+  title: 'Mi primer post',
+  body: 'Creado desde Diseño Web II',
+  userId: 1
+});
+console.log(nuevo.id);  // 101
+
+// PUT — actualizar   |   DELETE — eliminar
+await api.put('/posts/1', { title: 'Título editado' });
+await api.delete('/posts/1');`, 'services/api.js')}
+    ${ui.tabla(['', 'fetch', 'Axios'], [
+        ['Instalación', 'Nativo del navegador', 'Librería externa (npm / CDN)'],
+        ['Convertir JSON', 'Manual: <code>await res.json()</code>', 'Automático: <code>res.data</code>'],
+        ['Errores 4xx / 5xx', 'Hay que revisar <code>res.ok</code>', 'Lanza error automáticamente'],
+        ['Configuración global', 'No', '<code>axios.create()</code>, interceptores, timeout']
+    ])}
+`) +
+
+s('Experiencia de usuario', 'Estados de carga, error y vacío', `
+    ${ui.lead('Una petición tiene cuatro estados posibles, y tu interfaz debe mostrar algo en cada uno. Una pantalla en blanco mientras carga es un error de diseño.')}
+    ${ui.cards([
+        { icono: 'fas fa-spinner', titulo: 'Cargando', texto: 'Muestra un spinner o un "esqueleto" mientras llegan los datos.' },
+        { icono: 'fas fa-triangle-exclamation', titulo: 'Error', texto: 'Mensaje claro y un botón "Reintentar". Nunca dejes el error solo en consola.' },
+        { icono: 'fas fa-inbox', titulo: 'Vacío / Éxito', texto: 'Si no hay resultados, dilo ("No se encontraron productos"); si los hay, muéstralos.' }
+    ])}
+    ${ui.code(`
+const contenedor = document.querySelector('#resultados');
+
+async function buscarPokemon(nombre) {
+  contenedor.innerHTML = '<p class="cargando">Buscando...</p>';    // ⏳ cargando
+
+  try {
+    const { data } = await axios.get(\`https://pokeapi.co/api/v2/pokemon/\${nombre.toLowerCase()}\`);
+
+    contenedor.innerHTML = \`
+      <article class="card">
+        <img src="\${data.sprites.front_default}" alt="\${data.name}">
+        <h3>\${data.name}</h3>
+        <p>Tipo: \${data.types.map(t => t.type.name).join(', ')}</p>
+      </article>\`;                                                      // ✅ éxito
+  } catch (error) {
+    const mensaje = error.response?.status === 404
+      ? 'Ese Pokémon no existe 🤔'                                       // 📭 vacío
+      : 'Error de conexión. Intenta de nuevo.';                         // ❌ error
+    contenedor.innerHTML = \`<p class="error">\${mensaje}</p>\`;
+  }
+}`)}
+`) +
+
+ui.reto({
+    titulo: 'Explorador de datos con API',
+    descripcion: 'Construye una mini aplicación que consuma una API pública real y aplique todo lo de las Unidades 1 a 4.',
+    pasos: [
+        'Elige una API: <a class="underline" href="https://pokeapi.co" target="_blank">PokeAPI</a>, <a class="underline" href="https://jsonplaceholder.typicode.com" target="_blank">JSONPlaceholder</a> o <a class="underline" href="https://restcountries.com" target="_blank">REST Countries</a>.',
+        'Crea un archivo <code>services/api.js</code> con una instancia de Axios (<code>baseURL</code>).',
+        'Al cargar la página, lista los elementos en tarjetas generadas con el DOM.',
+        'Agrega un buscador (evento <code>input</code>) y filtros usando <code>filter</code>.',
+        'Implementa los estados de <strong>carga</strong>, <strong>error</strong> y <strong>vacío</strong>.',
+        'Con JSONPlaceholder, agrega un formulario que haga un <code>POST</code> y muestre el elemento creado.'
+    ],
+    extra: 'Agrega paginación ("Cargar más") y guarda los favoritos del usuario en <code>localStorage</code>.'
+}) +
+
+ui.resumen([
+    'Las peticiones a servidores son asíncronas para no congelar la interfaz.',
+    'REST usa verbos HTTP: GET leer, POST crear, PUT actualizar, DELETE eliminar.',
+    '<code>fetch</code> devuelve promesas y no falla con 404/500: revisa <code>res.ok</code>.',
+    '<code>async/await</code> + <code>try/catch</code> es la forma legible de manejar promesas.',
+    'Axios convierte el JSON solo, lanza errores HTTP y centraliza la configuración.',
+    'Toda petición necesita estados visibles: cargando, error, vacío y éxito.'
+])
+);
+})();

@@ -1,245 +1,302 @@
-// content/texto_base_u06.js
-const pag_texto_base_u06 = `
-<div class="bg-white min-h-screen p-8 md:p-16 text-slate-800">
-    
-    <header class="mb-20">
-        <span class="text-rose-600 font-black uppercase text-xs tracking-[0.3em]">TEXTO BASE / UNIDAD 06</span>
-        <h1 class="text-5xl md:text-6xl font-black text-[#003366] tracking-tighter uppercase leading-none mt-2">
-            INGENIERÍA A ESCALA<br>
-            <span class="text-rose-600">(FRAMEWORKS Y MVC)</span>
-        </h1>
-        <p class="mt-6 text-xl text-slate-500 font-light max-w-3xl">
-            Escribir PHP puro archivo por archivo es insostenible para proyectos gigantes. La industria exige velocidad, seguridad estándar y trabajo en equipo. Es la hora de evolucionar hacia los Frameworks.
-        </p>
-        <div class="h-2 w-24 bg-rose-600 mt-8"></div>
-    </header>
+// content/texto_base_u06.js — Unidad 6 (capítulo final): IA en el Desarrollo Web
 
-    <div class="max-w-5xl space-y-20">
+const pag_texto_base_u06 = (() => {
+const C = '#f472b6'; // rosa IA
+let n = 0;
+const s = (tag, titulo, html) => ui.slide({ n: ++n, tag, titulo, color: C, html });
 
-        <section>
-            <h3 class="text-3xl font-black text-[#003366] uppercase border-b-2 border-slate-100 pb-2 mb-6">1. ¿Qué es exactamente un Framework?</h3>
-            <div class="flex flex-col md:flex-row gap-8 items-center">
-                <div class="flex-1">
-                    <p class="text-lg text-slate-600 leading-relaxed mb-6">
-                        Imagina que quieres construir un edificio. En PHP puro, tú tienes que talar los árboles, fabricar los clavos y diseñar las tuberías desde cero. Un <strong>Framework</strong> es como comprar una estructura de acero ya ensamblada: los cimientos de seguridad, las tuberías de conexión a la base de datos y los sistemas de inicio de sesión ya vienen hechos. Tú solo te encargas de la lógica de negocio (el diseño interior).
-                    </p>
-                    <ul class="space-y-3">
-                        <li class="flex items-center gap-3 text-slate-600"><i class="fas fa-check-circle text-rose-500"></i> No reinventas la rueda (Auth, Ruteo, Sesiones).</li>
-                        <li class="flex items-center gap-3 text-slate-600"><i class="fas fa-check-circle text-rose-500"></i> Código ordenado bajo un estándar internacional.</li>
-                        <li class="flex items-center gap-3 text-slate-600"><i class="fas fa-check-circle text-rose-500"></i> Seguridad nivel bancario por defecto (Protección contra Inyección SQL y CSRF).</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
+// Estilos propios del capítulo (animaciones)
+const estilos = `
+<style>
+  .ia-hero { background: linear-gradient(120deg, #1e1b4b, #4c1d95, #9d174d, #0c4a6e, #1e1b4b); background-size: 400% 400%; animation: iaGradiente 14s ease infinite; }
+  @keyframes iaGradiente { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  .ia-orbe { position: absolute; border-radius: 9999px; filter: blur(60px); opacity: .45; animation: iaFlotar 9s ease-in-out infinite; }
+  @keyframes iaFlotar { 0%,100% { transform: translate(0,0); } 50% { transform: translate(30px,-25px); } }
+  .ia-linea { overflow: hidden; white-space: nowrap; width: 0; animation: iaEscribir 1.6s steps(48, end) forwards; }
+  @keyframes iaEscribir { to { width: 100%; } }
+  .ia-cursor::after { content: '▋'; margin-left: 2px; animation: iaParpadeo 1s step-end infinite; color: #f472b6; }
+  @keyframes iaParpadeo { 50% { opacity: 0; } }
+  .ia-borde { position: relative; border-radius: 1.5rem; padding: 2px; background: linear-gradient(120deg, #f472b6, #a78bfa, #38bdf8, #34d399, #f472b6); background-size: 300% 300%; animation: iaGradiente 6s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { .ia-hero, .ia-orbe, .ia-borde { animation: none; } .ia-linea { animation: none; width: 100%; } }
+</style>`;
 
-        <section>
-            <h3 class="text-3xl font-black text-[#003366] uppercase border-b-2 border-slate-100 pb-2 mb-6">2. La Arquitectura MVC (Modelo-Vista-Controlador)</h3>
-            <p class="text-lg text-slate-600 leading-relaxed mb-6">
-                Todos los frameworks modernos funcionan bajo este patrón arquitectónico. Separa tu aplicación en tres grandes cerebros para que el código no sea un espagueti inmanejable.
-            </p>
-            
-            
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
-                <div class="bg-slate-50 p-6 rounded-2xl border-t-4 border-blue-500 shadow-sm hover:shadow-md transition-shadow">
-                    <h4 class="font-black text-[#003366] text-xl mb-3"><i class="fas fa-database text-blue-500 mr-2"></i>Modelo (Model)</h4>
-                    <p class="text-sm text-slate-600">Es el guardia de seguridad de tus datos. Es la ÚNICA parte del código que habla con la Base de Datos (MariaDB). Representa tus tablas como Objetos PHP (POO).</p>
-                </div>
-                <div class="bg-slate-50 p-6 rounded-2xl border-t-4 border-green-500 shadow-sm hover:shadow-md transition-shadow">
-                    <h4 class="font-black text-[#003366] text-xl mb-3"><i class="fas fa-desktop text-green-500 mr-2"></i>Vista (View)</h4>
-                    <p class="text-sm text-slate-600">Es la cara bonita del sistema. Aquí es donde vive tu HTML, tu CSS (Bootstrap) y tu JS. La vista NO piensa, solo muestra la información que le entregan.</p>
-                </div>
-                <div class="bg-slate-50 p-6 rounded-2xl border-t-4 border-rose-500 shadow-sm hover:shadow-md transition-shadow">
-                    <h4 class="font-black text-[#003366] text-xl mb-3"><i class="fas fa-microchip text-rose-500 mr-2"></i>Controlador</h4>
-                    <p class="text-sm text-slate-600">Es el director de orquesta. Recibe la petición del usuario (ej: "Quiero ver mis notas"), le pide los datos al Modelo, y se los pasa a la Vista para que los dibuje.</p>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <h3 class="text-3xl font-black text-[#003366] uppercase border-b-2 border-slate-100 pb-2 mb-6">3. El Ecosistema PHP: Los Contendientes</h3>
-            <p class="text-lg text-slate-600 leading-relaxed mb-8">
-                A lo largo de los años, varios titanes han luchado por el trono del mejor framework de PHP. Conocerlos te da perspectiva histórica de cómo ha evolucionado la ingeniería web.
-            </p>
-
-            <div class="space-y-4">
-                <div class="flex items-start gap-4 p-5 bg-white border border-slate-200 rounded-xl hover:border-red-400 transition-colors">
-                    <div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center text-red-600 flex-shrink-0">
-                        <i class="fas fa-fire text-xl"></i>
-                    </div>
-                    <div>
-                        <h4 class="text-lg font-black text-[#003366]">CodeIgniter</h4>
-                        <p class="text-sm text-slate-600 mt-1">El abuelo confiable. Fue el primer framework popular por ser extremadamente ligero y rápido de instalar. <strong>¿Su problema?</strong> Se estancó en el tiempo y no adoptó características modernas de PHP rápido, quedando relegado a proyectos legacy (antiguos).</p>
-                    </div>
-                </div>
-
-                <div class="flex items-start gap-4 p-5 bg-white border border-slate-200 rounded-xl hover:border-cyan-400 transition-colors">
-                    <div class="w-12 h-12 rounded-full bg-cyan-100 flex items-center justify-center text-cyan-600 flex-shrink-0">
-                        <i class="fas fa-yin-yang text-xl"></i>
-                    </div>
-                    <div>
-                        <h4 class="text-lg font-black text-[#003366]">Yii Framework</h4>
-                        <p class="text-sm text-slate-600 mt-1">Conocido por su rendimiento brutal y su capacidad para generar código automáticamente (Gii). Muy utilizado en portales asiáticos y rusos. Sin embargo, su curva de aprendizaje es empinada y su comunidad hispana es más pequeña.</p>
-                    </div>
-                </div>
-
-                <div class="flex items-start gap-4 p-5 bg-white border border-slate-200 rounded-xl hover:border-black transition-colors">
-                    <div class="w-12 h-12 rounded-full bg-slate-200 flex items-center justify-center text-slate-800 flex-shrink-0">
-                        <i class="fab fa-symfony text-xl"></i>
-                    </div>
-                    <div>
-                        <h4 class="text-lg font-black text-[#003366]">Symfony</h4>
-                        <p class="text-sm text-slate-600 mt-1">La ingeniería en su máxima expresión. Es increíblemente estricto, robusto y modular. Es tan bueno que otros frameworks (incluyendo Laravel) utilizan piezas de Symfony bajo el capó. Es el estándar para software empresarial masivo, pero es "demasiado complejo" para proyectos rápidos.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="mt-20">
-            <h3 class="text-4xl font-black text-[#003366] uppercase border-b-2 border-slate-100 pb-2 mb-6">
-                4. El Vencedor Indiscutible: <span class="text-rose-600">Laravel</span>
-            </h3>
-            
-            <div class="bg-rose-50 border border-rose-200 p-8 md:p-10 rounded-[2rem] shadow-lg relative overflow-hidden group">
-                <i class="fab fa-laravel absolute -right-10 -bottom-10 text-rose-600/10 text-[18rem] group-hover:scale-110 transition-transform duration-700"></i>
-                
-                <div class="relative z-10">
-                    <span class="text-[10px] font-black uppercase tracking-widest text-rose-500 mb-2 block">
-                        La historia de la revolución
-                    </span>
-                    <p class="text-slate-700 leading-relaxed mb-6">
-                        En 2011, un programador llamado <strong>Taylor Otwell</strong> estaba frustrado con CodeIgniter porque no tenía herramientas modernas (como autenticación nativa). En lugar de quejarse, decidió crear su propio framework. Así nació Laravel.
-                    </p>
-                    <p class="text-slate-700 leading-relaxed mb-8">
-                        Hoy en día, Laravel no es solo un framework, es un ecosistema monstruoso. Ha convertido el desarrollo Backend en una experiencia hermosa y expresiva. Se enfoca en la <em>"Felicidad del Desarrollador"</em>.
-                    </p>
-
-                    <h5 class="font-black text-[#003366] text-lg mb-4">¿Por qué Laravel destrozó a la competencia?</h5>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="flex items-center gap-3 bg-white p-3 rounded-lg shadow-sm">
-                            <i class="fas fa-terminal text-slate-800"></i>
-                            <span class="text-sm font-bold text-slate-700">Artisan CLI (Generación de código)</span>
-                        </div>
-                        <div class="flex items-center gap-3 bg-white p-3 rounded-lg shadow-sm">
-                            <i class="fas fa-database text-rose-500"></i>
-                            <span class="text-sm font-bold text-slate-700">Eloquent ORM (Bases de datos sin SQL)</span>
-                        </div>
-                        <div class="flex items-center gap-3 bg-white p-3 rounded-lg shadow-sm">
-                            <i class="fas fa-shield-alt text-green-500"></i>
-                            <span class="text-sm font-bold text-slate-700">Seguridad & Auth lista para usar</span>
-                        </div>
-                        <div class="flex items-center gap-3 bg-white p-3 rounded-lg shadow-sm">
-                            <i class="fas fa-users text-blue-500"></i>
-                            <span class="text-sm font-bold text-slate-700">La comunidad más grande del mundo</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-
-        <section class="mt-20 mb-10">
-            <h3 class="text-3xl font-black text-[#003366] uppercase border-b-2 border-slate-100 pb-2 mb-6">5. El Diagrama de Flujo: MVC en Laravel</h3>
-            <p class="text-lg text-slate-600 leading-relaxed mb-10">
-                En Laravel, el patrón MVC tiene un "portero" estricto antes de llegar al Controlador: <strong>El Enrutador (Router)</strong>. Observa la radiografía exacta de cómo viaja la información desde que el usuario ingresa una URL hasta que la pantalla se dibuja.
-            </p>
-
-            
-
-            <div class="bg-slate-900 rounded-[2rem] p-8 md:p-12 shadow-2xl relative overflow-hidden">
-                <i class="fab fa-laravel absolute -left-10 -bottom-10 text-rose-500/5 text-[25rem]"></i>
-                
-                <div class="relative z-10 flex flex-col items-center">
-                    
-                    <div class="flex flex-col md:flex-row items-center gap-4 w-full justify-center mb-8">
-                        <div class="bg-slate-800 border border-slate-700 p-4 rounded-xl text-center w-full md:w-48 shadow-lg z-10">
-                            <i class="fas fa-laptop text-blue-400 text-3xl mb-2"></i>
-                            <h5 class="text-white font-bold text-sm">1. Navegador</h5>
-                            <p class="text-[10px] text-slate-400 mt-1">Ingresa: midominio.com/usuarios</p>
-                        </div>
-                        
-                        <div class="text-slate-500 hidden md:block"><i class="fas fa-arrow-right text-2xl"></i></div>
-                        <div class="text-slate-500 md:hidden"><i class="fas fa-arrow-down text-2xl"></i></div>
-
-                        <div class="bg-rose-900/50 border border-rose-500/50 p-4 rounded-xl text-center w-full md:w-48 shadow-lg z-10">
-                            <i class="fas fa-map-signs text-rose-400 text-3xl mb-2"></i>
-                            <h5 class="text-white font-bold text-sm">2. Router (web.php)</h5>
-                            <p class="text-[10px] text-slate-400 mt-1">Verifica si la URL existe y a quién llamar.</p>
-                        </div>
-                    </div>
-
-                    <div class="text-slate-500 mb-8"><i class="fas fa-arrow-down text-2xl"></i></div>
-
-                    <div class="bg-rose-600 border-2 border-rose-400 p-6 rounded-2xl text-center w-full max-w-md shadow-rose-600/30 shadow-2xl z-10 mb-8">
-                        <i class="fas fa-microchip text-white text-4xl mb-3"></i>
-                        <h5 class="text-white font-black text-xl uppercase tracking-widest">3. Controlador</h5>
-                        <p class="text-xs text-rose-100 mt-2">UsuarioController.php<br>El director de orquesta recibe la orden.</p>
-                    </div>
-
-                    <div class="flex flex-col md:flex-row items-start gap-10 w-full justify-center relative">
-                        
-                        <div class="absolute top-0 left-1/2 w-full hidden md:block">
-                            <svg class="absolute -left-[15%] -top-8 w-[30%] h-12" fill="none" stroke="#64748b" stroke-width="2"><path d="M 100 0 L 0 0 L 0 50" stroke-dasharray="5,5"/></svg>
-                            <svg class="absolute left-[85%] -top-8 w-[30%] h-12" fill="none" stroke="#64748b" stroke-width="2"><path d="M 0 0 L 100 0 L 100 50" stroke-dasharray="5,5"/></svg>
-                        </div>
-
-                        <div class="flex flex-col items-center w-full md:w-1/3 z-10">
-                            <div class="text-slate-500 md:hidden mb-4"><i class="fas fa-arrow-down text-xl"></i></div>
-                            <div class="bg-blue-900/50 border border-blue-500/50 p-5 rounded-xl text-center w-full shadow-lg mb-4">
-                                <i class="fas fa-database text-blue-400 text-3xl mb-2"></i>
-                                <h5 class="text-white font-bold text-sm">4. Modelo (Eloquent)</h5>
-                                <p class="text-[10px] text-slate-400 mt-1">Usuario.php<br>Traduce PHP a consultas SQL.</p>
-                            </div>
-                            <i class="fas fa-exchange-alt text-slate-500 rotate-90 my-1"></i>
-                            <div class="bg-slate-800 border-b-4 border-blue-500 p-3 rounded-xl text-center w-3/4 shadow-lg">
-                                <h5 class="text-slate-300 font-bold text-xs"><i class="fas fa-server mr-1"></i> MariaDB</h5>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-col items-center w-full md:w-1/3 z-10">
-                            <div class="text-slate-500 md:hidden mb-4"><i class="fas fa-arrow-down text-xl"></i></div>
-                            <div class="bg-green-900/50 border border-green-500/50 p-5 rounded-xl text-center w-full shadow-lg">
-                                <i class="fab fa-html5 text-green-400 text-3xl mb-2"></i>
-                                <h5 class="text-white font-bold text-sm">5. Vista (Blade)</h5>
-                                <p class="text-[10px] text-slate-400 mt-1">usuarios.blade.php<br>Recibe los datos y los inyecta en el HTML.</p>
-                            </div>
-                            <div class="text-slate-500 mt-6"><i class="fas fa-arrow-down text-xl mb-2"></i></div>
-                            <div class="bg-slate-800 border border-slate-700 p-2 rounded-lg text-center w-3/4 shadow-lg">
-                                <p class="text-[10px] text-green-400 font-bold">Respuesta HTTP al Navegador</p>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-            
-            <div class="p-6 bg-slate-50 border-l-4 border-rose-500 rounded-r-2xl mt-8 shadow-sm">
-                <p class="text-sm text-slate-700">
-                    <strong><i class="fas fa-lightbulb text-yellow-500 mr-2"></i>La Regla de Oro:</strong> La Vista <strong>NUNCA</strong> habla con el Modelo. El Modelo <strong>NUNCA</strong> dibuja botones HTML. Si respetas al Controlador como el único intermediario, tu sistema podrá escalar infinitamente sin romperse.
-                </p>
-            </div>
-        </section>
-
-
-
-        b
-        <section class="bg-[#003366] text-white p-8 md:p-12 rounded-[2rem] shadow-2xl relative overflow-hidden mt-20">
-            <div class="relative z-10 flex flex-col md:flex-row md:items-center gap-8">
-                <div class="flex-none">
-                    <div class="w-20 h-20 rounded-2xl bg-rose-600 flex items-center justify-center shadow-lg transform -rotate-6">
-                        <i class="fab fa-laravel text-4xl text-white"></i>
-                    </div>
-                </div>
-                <div>
-                    <h3 class="text-2xl font-black text-rose-400 uppercase mb-2">Preparando los Motores</h3>
-                    <p class="text-lg text-blue-50 font-light leading-relaxed">
-                        La teoría histórica y arquitectónica ha terminado. A partir de la próxima unidad, instalaremos Composer, bajaremos la última versión de Laravel y empezaremos a teclear la lógica de nuestros propios Controladores y Modelos. ¡Alista tu terminal!
-                    </p>
-                </div>
-            </div>
-        </section>
-
+const portada = `
+<header class="ia-hero relative overflow-hidden rounded-[2.5rem] text-white p-8 md:p-14 shadow-2xl mb-16">
+  <span class="ia-orbe w-72 h-72 bg-fuchsia-500 -top-20 -left-16"></span>
+  <span class="ia-orbe w-80 h-80 bg-sky-500 -bottom-24 right-0" style="animation-delay:-4s"></span>
+  <div class="relative grid lg:grid-cols-[1.1fr_1fr] gap-10 items-center">
+    <div>
+      <span class="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.3em] px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-pink-200">
+        <i class="fas fa-wand-magic-sparkles"></i> Capítulo final • Unidad 6
+      </span>
+      <h1 class="text-4xl md:text-6xl font-black tracking-tighter uppercase leading-none mt-6">
+        Inteligencia<br>Artificial<br><span class="bg-gradient-to-r from-pink-300 via-violet-300 to-sky-300 bg-clip-text text-transparent">en el Desarrollo Web</span>
+      </h1>
+      <p class="mt-6 text-pink-50/90 text-lg font-light leading-relaxed">
+        La IA ya forma parte del trabajo diario de un desarrollador. Este capítulo te enseña a usarla como un <strong>copiloto</strong>: para programar más rápido, aprender mejor e incluso integrarla dentro de tus propias aplicaciones, <strong>sin dejar de ser tú quien piensa</strong>.
+      </p>
+      <div class="flex flex-wrap gap-3 mt-8 text-xs font-bold">
+        <span class="px-4 py-2 rounded-full bg-white/10 border border-white/20"><i class="fas fa-comments mr-2 text-pink-300"></i>Prompts efectivos</span>
+        <span class="px-4 py-2 rounded-full bg-white/10 border border-white/20"><i class="fas fa-code mr-2 text-violet-300"></i>IA en tu app Vue</span>
+        <span class="px-4 py-2 rounded-full bg-white/10 border border-white/20"><i class="fas fa-scale-balanced mr-2 text-sky-300"></i>Uso ético</span>
+        <span class="px-4 py-2 rounded-full bg-white/10 border border-white/20"><i class="fas fa-clock mr-2 text-emerald-300"></i>16 horas</span>
+      </div>
     </div>
-</div>
-`;
+    <div class="rounded-2xl bg-black/40 border border-white/10 shadow-2xl overflow-hidden font-mono text-[12px] md:text-[13px]">
+      <div class="flex items-center gap-2 px-4 py-3 bg-white/5 border-b border-white/10">
+        <span class="w-3 h-3 rounded-full bg-red-400"></span><span class="w-3 h-3 rounded-full bg-amber-400"></span><span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+        <span class="ml-auto text-[10px] text-white/50">asistente-ia</span>
+      </div>
+      <div class="p-5 space-y-2 leading-relaxed">
+        <p class="ia-linea text-pink-300">› Crea un componente Vue que liste productos</p>
+        <p class="ia-linea text-pink-300" style="animation-delay:1.6s">  desde /api/productos, con estado de carga.</p>
+        <p class="ia-linea text-white/50" style="animation-delay:3.4s">✓ Generando ListaProductos.vue …</p>
+        <p class="ia-linea text-sky-300" style="animation-delay:4.6s">const productos = ref([]);</p>
+        <p class="ia-linea text-sky-300" style="animation-delay:5.8s">const cargando = ref(true);</p>
+        <p class="ia-linea text-violet-300" style="animation-delay:7s">onMounted(async () =&gt; { … });</p>
+        <p class="ia-linea text-emerald-300 ia-cursor" style="animation-delay:8.2s">› Ahora explícame cada línea 🤔</p>
+      </div>
+    </div>
+  </div>
+</header>`;
+
+return estilos + ui.pagina(
+portada +
+
+s('Panorama', 'El desarrollador aumentado', `
+    ${ui.lead('La IA no reemplaza al desarrollador: <strong>amplifica</strong> al que sabe lo que está haciendo. Por eso estudiaste las Unidades 1 a 5 antes de llegar aquí.')}
+    ${ui.cards([
+        { icono: 'fas fa-comments', titulo: 'Asistentes conversacionales', texto: '<strong>Claude</strong>, ChatGPT, Gemini. Explican conceptos, revisan errores, proponen código y te ayudan a planificar.' },
+        { icono: 'fas fa-laptop-code', titulo: 'IA dentro del editor', texto: '<strong>GitHub Copilot</strong>, <strong>Claude Code</strong>, Cursor. Autocompletan, editan varios archivos y ejecutan tareas en tu proyecto.' },
+        { icono: 'fas fa-palette', titulo: 'Generadores de interfaces', texto: 'v0, Bolt, Lovable, Figma AI. Convierten una descripción o un boceto en un prototipo navegable.' }
+    ])}
+    <div class="ia-borde">
+      <div class="rounded-[1.4rem] bg-white p-6 md:p-8 grid md:grid-cols-3 gap-6 text-center">
+        <div><p class="text-4xl mb-2">🧠</p><p class="font-black text-[#003366]">Tú piensas</p><p class="text-xs text-slate-500">Defines el problema, la arquitectura y los criterios de calidad.</p></div>
+        <div><p class="text-4xl mb-2">⚡</p><p class="font-black text-[#003366]">La IA acelera</p><p class="text-xs text-slate-500">Genera borradores, repetitivos y alternativas en segundos.</p></div>
+        <div><p class="text-4xl mb-2">🔍</p><p class="font-black text-[#003366]">Tú verificas</p><p class="text-xs text-slate-500">Lees, pruebas y entiendes cada línea antes de entregarla.</p></div>
+      </div>
+    </div>
+`) +
+
+s('Prompt engineering', 'Cómo pedirle código a la IA', `
+    ${ui.lead('La calidad de la respuesta depende de la calidad de la pregunta. Un buen prompt tiene cinco ingredientes:')}
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-3 text-center">
+        ${[
+            ['fas fa-user-tie', 'Rol', 'Quién debe ser la IA'],
+            ['fas fa-layer-group', 'Contexto', 'Tu proyecto y tecnologías'],
+            ['fas fa-bullseye', 'Tarea', 'Qué necesitas exactamente'],
+            ['fas fa-ruler-combined', 'Restricciones', 'Reglas que debe cumplir'],
+            ['fas fa-list-check', 'Formato', 'Cómo quieres la respuesta']
+        ].map(([i, t, d], k) => `
+        <div class="p-4 rounded-2xl bg-gradient-to-b from-pink-50 to-violet-50 border border-pink-100">
+            <span class="text-[10px] font-black text-pink-500">${k + 1}</span>
+            <i class="${i} block text-2xl text-violet-500 my-2"></i>
+            <p class="font-black text-[#003366] text-sm">${t}</p>
+            <p class="text-[11px] text-slate-500">${d}</p>
+        </div>`).join('')}
+    </div>
+    <div class="grid xl:grid-cols-2 gap-4">
+        <div>
+            <p class="font-black text-rose-600 mb-2"><i class="fas fa-xmark mr-2"></i>Prompt pobre</p>
+            ${ui.code(`hazme un login`, 'prompt.txt', 'plaintext')}
+            <p class="text-xs text-slate-500 mt-2">Resultado: código genérico, quizá en otro framework, sin validaciones y difícil de integrar.</p>
+        </div>
+        <div>
+            <p class="font-black text-emerald-600 mb-2"><i class="fas fa-check mr-2"></i>Prompt efectivo</p>
+            ${ui.code(`
+Actúa como desarrollador frontend senior.               ← ROL
+Estoy creando una SPA con Vue 3 (Composition API,
+<script setup>), Vite y Axios.                          ← CONTEXTO
+Crea un componente FormLogin.vue con email y
+contraseña que haga POST a /api/login.                  ← TAREA
+- Valida email institucional (@upds.edu.bo)
+- Muestra estados de carga y error
+- Sin librerías adicionales                             ← RESTRICCIONES
+Devuelve solo el código y luego una lista breve
+explicando las decisiones.                              ← FORMATO`, 'prompt.txt', 'plaintext')}
+        </div>
+    </div>
+    ${ui.tip('Trabaja por iteraciones: pide algo pequeño, revísalo y luego pide mejoras ("ahora agrega accesibilidad", "refactoriza en dos componentes"). Es mejor que pedir toda la aplicación de una vez.')}
+`) +
+
+s('Metodología', 'La IA en cada fase de tu Proyecto Formativo', `
+    ${ui.tabla(['Fase', 'La IA te ayuda a…', 'Tú decides y verificas…'], [
+        ['<strong>1. Análisis</strong>', 'Proponer preguntas para entrevistar a la organización y redactar historias de usuario.', 'Qué necesita realmente el cliente.'],
+        ['<strong>2. Prototipo</strong>', 'Generar ideas de layout, paletas de color y textos de interfaz (microcopy).', 'Usabilidad, identidad visual y accesibilidad.'],
+        ['<strong>3. Componentes</strong>', 'Escribir el esqueleto de componentes Vue y estilos repetitivos.', 'Que cada componente tenga una sola responsabilidad.'],
+        ['<strong>4. API</strong>', 'Crear el servicio Axios, datos de prueba (JSON) y manejo de errores.', 'Que los endpoints y los datos sean los reales.'],
+        ['<strong>5. Depuración</strong>', 'Explicar mensajes de error de la consola y sugerir causas.', 'Reproducir el error y confirmar la solución.'],
+        ['<strong>6. Documentación</strong>', 'Redactar el README y revisar la redacción del informe IMRD.', 'Que el contenido sea tuyo y esté bien citado (APA 7).']
+    ])}
+    ${ui.code(`
+Este es mi error en la consola del navegador:
+
+  Uncaught TypeError: Cannot read properties of undefined (reading 'map')
+      at ListaProductos.vue:14
+
+Y este es mi componente: [pega el código]
+
+Explícame por qué ocurre, qué línea lo provoca y cómo
+solucionarlo. No reescribas todo el componente.`, 'prompt de depuración', 'plaintext')}
+    ${ui.quiz('¿Qué es lo más probable en ese error?', 'Que se intente hacer <code>productos.map()</code> antes de que lleguen los datos de la API (la variable aún es <code>undefined</code>). Se soluciona inicializando con <code>ref([])</code> y mostrando un estado de carga con <code>v-if</code>: exactamente lo que viste en las Unidades 4 y 5.')}
+`) +
+
+s('Proyecto práctico', 'Integra IA dentro de tu aplicación Vue', `
+    ${ui.lead('Ahora el salto más llamativo: que <strong>tu propia aplicación</strong> tenga un asistente inteligente, por ejemplo un chat que responda preguntas frecuentes de la organización.')}
+    <div class="grid md:grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-3 rounded-2xl bg-slate-50 border border-slate-100 p-6 text-center">
+        <div class="p-5 rounded-2xl bg-white shadow-sm"><i class="fab fa-vuejs text-3xl text-emerald-500 mb-2"></i><p class="font-black text-[#003366] text-sm">Frontend Vue</p><p class="text-[11px] text-slate-500">ChatAsistente.vue</p></div>
+        <i class="fas fa-arrow-right text-slate-300 hidden md:block"></i>
+        <div class="p-5 rounded-2xl bg-white shadow-sm border-2 border-pink-200"><i class="fab fa-node-js text-3xl text-green-600 mb-2"></i><p class="font-black text-[#003366] text-sm">Tu servidor (Express)</p><p class="text-[11px] text-slate-500">Guarda la API key 🔐</p></div>
+        <i class="fas fa-arrow-right text-slate-300 hidden md:block"></i>
+        <div class="p-5 rounded-2xl bg-white shadow-sm"><i class="fas fa-brain text-3xl text-violet-500 mb-2"></i><p class="font-black text-[#003366] text-sm">API de Claude</p><p class="text-[11px] text-slate-500">Modelo de lenguaje</p></div>
+    </div>
+    ${ui.warn('<strong>Nunca</strong> pongas una API key en el código de Vue: todo lo que llega al navegador es público y cualquiera podría usar tu clave (y tu saldo). La clave vive solo en el servidor, dentro de un archivo <code>.env</code> que no se sube a GitHub.')}
+    ${ui.code(`
+mkdir servidor-ia && cd servidor-ia
+npm init -y
+npm install express cors @anthropic-ai/sdk
+
+# Archivo .env  (agrégalo a .gitignore)
+ANTHROPIC_API_KEY=tu-clave-secreta
+
+# Ejecutar (Node 20.6+ lee el .env sin librerías extra)
+node --env-file=.env server.js`, 'terminal', 'bash')}
+    ${ui.code(`
+import express from 'express';
+import cors from 'cors';
+import Anthropic from '@anthropic-ai/sdk';
+
+const app = express();
+app.use(cors({ origin: 'http://localhost:5173' }));  // solo tu app Vue
+app.use(express.json());
+
+const client = new Anthropic();  // lee ANTHROPIC_API_KEY del entorno
+
+app.post('/api/chat', async (req, res) => {
+  const { mensaje } = req.body;
+  if (!mensaje?.trim()) return res.status(400).json({ error: 'Mensaje vacío' });
+
+  try {
+    const respuesta = await client.beta.messages.create({
+      model: 'claude-opus-5-5',
+      max_tokens: 16000,
+      system: 'Eres el asistente virtual de la Tienda UPDS. Responde en español, '
+            + 'de forma breve y amable. Si no sabes algo, dilo.',
+      messages: [{ role: 'user', content: mensaje }],
+      // Si el modelo rechaza la consulta, la API reintenta con otro modelo
+      betas: ['server-side-fallback-2026-07-01'],
+      fallbacks: 'default'
+    });
+
+    if (respuesta.stop_reason === 'refusal') {
+      return res.json({ texto: 'Lo siento, no puedo ayudarte con esa consulta.' });
+    }
+
+    const texto = respuesta.content
+      .filter(bloque => bloque.type === 'text')
+      .map(bloque => bloque.text)
+      .join('');
+
+    res.json({ texto });
+  } catch (error) {
+    if (error instanceof Anthropic.RateLimitError) {
+      return res.status(429).json({ error: 'Demasiadas consultas, espera un momento.' });
+    }
+    if (error instanceof Anthropic.APIError) {
+      return res.status(502).json({ error: 'El servicio de IA no respondió.' });
+    }
+    res.status(500).json({ error: 'Error interno del servidor.' });
+  }
+});
+
+app.listen(3000, () => console.log('🤖 Servidor IA en http://localhost:3000'));`, 'servidor-ia/server.js')}
+    ${ui.code(`
+<script setup>
+import { ref } from 'vue';
+import axios from 'axios';
+
+const mensaje = ref('');
+const conversacion = ref([]);
+const pensando = ref(false);
+
+async function enviar() {
+  const texto = mensaje.value.trim();
+  if (!texto) return;
+
+  conversacion.value.push({ autor: 'tú', texto });
+  mensaje.value = '';
+  pensando.value = true;
+
+  try {
+    const { data } = await axios.post('http://localhost:3000/api/chat', { mensaje: texto });
+    conversacion.value.push({ autor: 'asistente', texto: data.texto });
+  } catch (e) {
+    const error = e.response?.data?.error ?? 'Sin conexión con el servidor.';
+    conversacion.value.push({ autor: 'asistente', texto: '⚠️ ' + error });
+  } finally {
+    pensando.value = false;
+  }
+}
+</script>
+
+<template>
+  <section class="chat">
+    <p v-for="(m, i) in conversacion" :key="i" :class="m.autor">
+      <strong>{{ m.autor }}:</strong> {{ m.texto }}
+    </p>
+    <p v-if="pensando" class="pensando">🤖 Escribiendo…</p>
+
+    <form @submit.prevent="enviar">
+      <input v-model="mensaje" placeholder="Pregunta sobre horarios, productos, precios…">
+      <button :disabled="pensando">Enviar</button>
+    </form>
+  </section>
+</template>`, 'src/components/ChatAsistente.vue', 'html')}
+    ${ui.tip('El <code>system</code> es la "personalidad" del asistente. Agrega ahí la información real de tu organización (horarios, servicios, precios) para que responda con datos concretos y no invente.')}
+`) +
+
+s('Criterio profesional', 'Riesgos, ética y uso responsable', `
+    ${ui.cards([
+        { icono: 'fas fa-ghost', titulo: 'Alucinaciones', texto: 'La IA puede inventar funciones, librerías o datos con total seguridad. Todo lo que genera es un <em>borrador</em> hasta que lo verifiques.' },
+        { icono: 'fas fa-shield-halved', titulo: 'Seguridad', texto: 'El código generado puede tener vulnerabilidades (XSS, claves expuestas). Revísalo con lo que aprendiste en la Unidad 3.' },
+        { icono: 'fas fa-user-lock', titulo: 'Privacidad', texto: 'Nunca pegues contraseñas, claves de API ni datos personales de clientes en un chat de IA.' }
+    ])}
+    ${ui.quiz('La IA te sugiere ejecutar <code>npm install vue-super-validator</code>. ¿Qué haces antes?', 'Buscar el paquete en <a class="text-sky-600 underline" href="https://www.npmjs.com" target="_blank">npmjs.com</a>: verificar que existe, que tiene descargas, mantenimiento reciente y un repositorio real. Los atacantes publican paquetes con los nombres que la IA suele inventar para que la gente los instale por error.')}
+    <div class="rounded-2xl bg-[#001f3f] text-white p-6 md:p-8">
+        <p class="text-[10px] font-black uppercase tracking-[0.3em] text-pink-300 mb-3"><i class="fas fa-graduation-cap mr-2"></i>Integridad académica</p>
+        <p class="text-sm text-blue-50 mb-4">Usar IA está permitido en esta materia; <strong>ocultarlo no</strong>. En tu informe IMRD agrega una sección "Uso de herramientas de IA" indicando qué herramienta usaste, para qué y cómo verificaste el resultado. Cítala en APA 7:</p>
+        ${ui.code(`Anthropic. (2026). Claude (versión Opus 5.5) [Modelo de lenguaje grande]. https://claude.ai`, 'referencia APA 7', 'plaintext')}
+    </div>
+    <div class="ia-borde">
+      <div class="rounded-[1.4rem] bg-white p-6 md:p-8 text-center">
+        <p class="text-2xl md:text-3xl font-black text-[#003366] leading-tight">"Si no puedes explicar el código, <span class="text-pink-500">no lo entregues</span>."</p>
+        <p class="text-sm text-slate-500 mt-3">En la sustentación del Proyecto Formativo se te pedirá modificar tu código en vivo. La IA no podrá hacerlo por ti.</p>
+      </div>
+    </div>
+`) +
+
+ui.reto({
+    titulo: 'Asistente inteligente para tu organización',
+    descripcion: 'El cierre del semestre: agrega un asistente con IA a la aplicación de tu Proyecto Formativo y documenta cómo la IA te ayudó a construirla.',
+    pasos: [
+        'Crea el servidor <code>servidor-ia</code> con Express y el SDK de Anthropic; guarda la clave en <code>.env</code>.',
+        'Escribe un <code>system</code> con la información real de la organización (servicios, horarios, contacto).',
+        'Integra el componente <code>ChatAsistente.vue</code> en tu SPA como un botón flotante que abre el chat.',
+        'Maneja los estados: escribiendo, error de conexión y mensaje vacío.',
+        'Lleva una <strong>bitácora de prompts</strong>: los 5 prompts más útiles que usaste en el proyecto, qué generó la IA y qué corregiste tú.',
+        'Agrega la sección "Uso de herramientas de IA" en tu informe IMRD con su cita APA 7.'
+    ],
+    extra: 'Envía al servidor el historial completo de la conversación (no solo el último mensaje) para que el asistente recuerde el contexto, y muestra la respuesta en streaming, palabra por palabra.'
+}) +
+
+ui.resumen([
+    'La IA amplifica al desarrollador que entiende los fundamentos; no los reemplaza.',
+    'Un buen prompt tiene rol, contexto, tarea, restricciones y formato.',
+    'Usa la IA en cada fase del proyecto, pero las decisiones y la verificación son tuyas.',
+    'Para integrar IA en tu app: Vue → tu servidor (con la API key) → API del modelo.',
+    'Verifica siempre: alucinaciones, paquetes inexistentes y vulnerabilidades.',
+    'Declara y cita el uso de IA; si no puedes explicar el código, no lo entregues.'
+])
+);
+})();

@@ -1,139 +1,199 @@
-// content/texto_base_u02.js
+// content/texto_base_u02.js — Unidad 2: Objetos, Arrays y JSON
 
-const pag_texto_base_u02 = `
-<div class="bg-white min-h-screen p-8 md:p-16 text-slate-800 animate-in fade-in duration-700">
-    
-    <header class="mb-20">
-        <span class="text-indigo-600 font-black uppercase text-xs tracking-[0.3em] flex items-center gap-2">
-            <i class="fas fa-layer-group text-lg"></i> TEXTO BASE / UNIDAD 2
-        </span>
-        <h1 class="text-5xl md:text-6xl font-black text-[#003366] tracking-tighter uppercase leading-none mt-2">
-            SOBRECARGA DE<br>
-            <span class="text-indigo-600">FUNCIONES Y MÉTODOS</span>
-        </h1>
-        <p class="mt-6 text-xl text-slate-500 font-light max-w-3xl">
-            La elegancia y la reusabilidad del software dependen de la flexibilidad de sus interfaces lógicas. En esta unidad aprenderás el concepto de sobrecarga de firmas y su aplicación técnica para construir funciones inteligentes y polimórficas.
-        </p>
-        <div class="h-2 w-24 bg-indigo-600 mt-8"></div>
-    </header>
+const pag_texto_base_u02 = (() => {
+const C = '#34d399'; // esmeralda
+let n = 0;
+const s = (tag, titulo, html) => ui.slide({ n: ++n, tag, titulo, color: C, html });
 
-    <div class="max-w-5xl space-y-20">
+return ui.pagina(
+ui.portada({
+    unidad: 2, icono: 'fas fa-cubes', color: C, horas: '20',
+    titulo: 'Objetos, Arrays', destacado: 'y JSON',
+    intro: 'Toda aplicación web trabaja con datos: productos, usuarios, notas, pedidos. En esta unidad aprenderás a <strong>modelarlos con objetos</strong>, a <strong>procesarlos con arreglos</strong> y a <strong>intercambiarlos con JSON</strong>, el idioma universal de las APIs.',
+    objetivos: [
+        'Crear objetos y acceder a sus propiedades',
+        'Entender qué es <code>this</code> dentro de un método',
+        'Usar desestructuración y el operador spread',
+        'Transformar datos con map, filter, find y reduce',
+        'Definir clases ES6 para crear objetos en serie',
+        'Convertir datos a JSON y guardarlos en localStorage'
+    ]
+}) +
 
-        <section>
-            <h3 class="text-3xl font-black text-[#003366] uppercase border-b-2 border-slate-100 pb-2 mb-6">
-                1. ¿Qué es la Sobrecarga (Overloading)?
-            </h3>
-            <p class="text-lg text-slate-600 leading-relaxed mb-8">
-                En la programación convencional estructurada, dos funciones en el mismo ámbito territorial no podían llamarse igual. La <strong>Sobrecarga de Funciones</strong> rompe esta barrera, permitiéndote declarar múltiples funciones o métodos con el **mismo nombre**, pero diferenciados obligatoriamente por su **firma (signature)**.
-            </p>
+s('Objetos', 'Objetos literales: datos con nombre', `
+    ${ui.lead('Un objeto agrupa información relacionada en pares <code>clave: valor</code>. Es como una ficha de registro.')}
+    ${ui.code(`
+const estudiante = {
+  nombre: 'Carlos Rojas',
+  carrera: 'Ingeniería de Sistemas',
+  semestre: 6,
+  materias: ['Diseño Web II', 'Redes II'],
+  direccion: { ciudad: 'Santa Cruz', zona: 'Equipetrol' },
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-                <div>
-                    <h4 class="text-xl font-bold text-indigo-700 mb-4 tracking-tight uppercase">La Firma de una Función</h4>
-                    <p class="text-slate-600 leading-relaxed mb-4">
-                        El compilador no identifica a una función únicamente por su nombre. Para diferenciar funciones homónimas, el motor del lenguaje analiza minuciosamente sus parámetros de entrada basándose en tres reglas estrictas:
-                    </p>
-                    <ul class="text-sm space-y-2 font-medium text-slate-500">
-                        <li><i class="fas fa-arrow-up-9-1 mr-2"></i> <strong>La cantidad</strong> de argumentos declarados.</li>
-                        <li><i class="fas fa-font mr-2"></i> <strong>El tipo de dato</strong> de cada parámetro (ej: int vs. float).</li>
-                        <li><i class="fas fa-arrow-down-1-9 mr-2"></i> <strong>El orden</strong> preciso en el que aparecen expuestos.</li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="text-xl font-bold text-emerald-600 mb-4 tracking-tight uppercase">Beneficios en Ingeniería</h4>
-                    <p class="text-slate-600 leading-relaxed mb-4">
-                        La sobrecarga es una de las manifestaciones más tempranas del polimorfismo (Polimorfismo en tiempo de compilación o ad-hoc). Sus ventajas directas sobre la metodología secuencial clásica son evidentes:
-                    </p>
-                    <ul class="text-sm space-y-2 font-medium text-slate-500">
-                        <li><i class="fas fa-eye mr-2"></i> <strong>Legibilidad Absoluta:</strong> Evita inventar nombres confusos como <code>calcularInt()</code> o <code>calcularFloat()</code>.</li>
-                        <li><i class="fas fa-recycle mr-2"></i> <strong>Abstracción Limpia:</strong> Centraliza comportamientos semánticos idénticos bajo una misma identidad.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
+  // Método: una función dentro del objeto
+  presentarse() {
+    return \`Soy \${this.nombre}, de \${this.semestre}° semestre\`;
+  }
+};
 
-        <section>
-            <h3 class="text-3xl font-black text-[#003366] uppercase border-b-2 border-slate-100 pb-2 mb-6">
-                2. El Comportamiento en los Ecosistemas de Desarrollo
-            </h3>
-            <p class="text-lg text-slate-600 leading-relaxed mb-8">
-                De acuerdo con la línea de desarrollo tecnológico elegida por cada equipo para el proyecto formativo, la sobrecarga opera bajo diferentes paradigmas internos de los compiladores e intérpretes:
-            </p>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200">
-                    <h5 class="font-black text-[#003366] uppercase text-sm mb-3">C++ Nativo</h5>
-                    <p class="text-xs text-slate-500 mb-4">Soporte estricto en tiempo de compilación mediante <em>Name Mangling</em> (el compilador altera el nombre interno de los métodos vinculando sus tipos de parámetros).</p>
-                    <span class="text-[10px] font-bold bg-slate-200 px-2 py-1 rounded">Static Polymorphism</span>
-                </div>
-                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200">
-                    <h5 class="font-black text-[#003366] uppercase text-sm mb-3">Python Avanzado</h5>
-                    <p class="text-xs text-slate-500 mb-4">Al ser un lenguaje dinámico, Python no soporta sobrecarga nativa por firmas. Se emula utilizando parámetros por defecto (<code>None</code>), argumentos variables (<code>*args</code>) o decoradores.</p>
-                    <span class="text-[10px] font-bold bg-slate-200 px-2 py-1 rounded">Dynamic Overloading</span>
-                </div>
-                <div class="p-6 bg-indigo-50 rounded-2xl border border-indigo-100">
-                    <h5 class="font-black text-indigo-700 uppercase text-sm mb-3">JavaScript (ES6)</h5>
-                    <p class="text-xs text-slate-500 mb-4">Similar a Python. Una función sobreescribe a la anterior. Se implementa inspeccionando el operador <code>typeof</code> o evaluando la propiedad <code>arguments.length</code>.</p>
-                    <span class="text-[10px] font-bold bg-indigo-200 text-indigo-800 px-2 py-1 rounded">Runtime Inspection</span>
-                </div>
-            </div>
-        </section>
+console.log(estudiante.nombre);              // Notación de punto
+console.log(estudiante['carrera']);          // Notación de corchetes
+console.log(estudiante.direccion.ciudad);    // Objetos anidados
+console.log(estudiante.presentarse());
 
-        <section>
-            <h3 class="text-3xl font-black text-[#003366] uppercase border-b-2 border-slate-100 pb-2 mb-6">
-                3. Implementación de Sobrecarga de Métodos
-            </h3>
-            <div class="bg-indigo-900 text-white p-8 md:p-12 rounded-[3rem] shadow-2xl relative overflow-hidden mb-8">
-                <i class="fas fa-laptop-code absolute -right-10 -bottom-10 text-white/5 text-[15rem] rotate-12"></i>
-                <div class="relative z-10 space-y-6">
-                    <h4 class="text-2xl font-black text-indigo-300 italic uppercase">Caso Práctico: El Renderizador del Simulador</h4>
-                    <p class="text-lg leading-relaxed opacity-90">
-                        Imagina que estás construyendo la interfaz gráfica de tu simulador interactivo para el proyecto formativo. Necesitas un método llamado <code>dibujar()</code>. Dependiendo de los activos que reciba en memoria dinámica, la firma debe mutar automáticamente su comportamiento:
-                    </p>
-                    
-                    <div class="bg-slate-950 rounded-2xl overflow-hidden font-mono text-xs md:text-sm text-slate-300 border border-indigo-800">
-                        <div class="bg-slate-900 px-4 py-2 border-b border-indigo-950 flex justify-between items-center text-[10px] uppercase font-bold tracking-widest text-slate-400">
-                            <span>Ejemplo Arquitectónico de Sobrecarga</span>
-                            <i class="fas fa-code text-indigo-400"></i>
-                        </div>
-                        <pre class="p-6 overflow-x-auto leading-relaxed text-indigo-200">
-// Firma 1: Dibuja un punto simple en un espacio coordenado
-void dibujar(int x, int y);
+estudiante.email = 'carlos@upds.edu.bo';     // Agregar propiedad
+delete estudiante.direccion;                 // Eliminar propiedad`)}
+    ${ui.cards([
+        { icono: 'fas fa-circle-dot', titulo: 'Notación de punto', texto: 'La más legible. Úsala cuando conoces el nombre de la propiedad: <code>obj.nombre</code>.' },
+        { icono: 'fas fa-code', titulo: 'Notación de corchetes', texto: 'Úsala cuando la clave está en una variable: <code>obj[campo]</code>, o tiene espacios o guiones.' },
+        { icono: 'fas fa-hand-point-right', titulo: 'this', texto: 'Dentro de un método, <code>this</code> apunta al objeto que lo llamó. Así un método accede a los datos de su propio objeto.' }
+    ])}
+    ${ui.warn('Las funciones flecha <strong>no tienen su propio <code>this</code></strong>. Si escribes <code>presentarse: () => this.nombre</code>, obtendrás <code>undefined</code>. Para métodos, usa la sintaxis corta <code>presentarse() { }</code>.')}
+`) +
 
-// Firma 2: Sobrecarga por tipo. Dibuja un vector de precisión espacial
-void dibujar(double x, double y);
+s('ES6+', 'Desestructuración y operador spread', `
+    ${ui.lead('Dos atajos que verás en todo código moderno, especialmente en Vue y React.')}
+    ${ui.code(`
+const producto = { id: 7, nombre: 'Laptop', precio: 5200, stock: 3 };
 
-// Firma 3: Sobrecarga por cantidad. Dibuja una caja delimitadora completa de colisión
-void dibujar(int x, int y, int ancho, int alto);</pre>
-                    </div>
-                </div>
-            </div>
-        </section>
+// Desestructuración: extraer propiedades en variables
+const { nombre, precio } = producto;
+console.log(nombre, precio);  // Laptop 5200
 
-        <section class="mt-20 border-t border-slate-100 pt-12">
-            <h3 class="text-2xl font-black text-[#003366] uppercase mb-8">Saberes Esenciales Aplicados (Criterio de Verificación)</h3>
-            <div class="grid md:grid-cols-2 gap-8">
-                <div class="flex gap-4">
-                    <div class="w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center shrink-0 font-black shadow-md">1</div>
-                    <div>
-                        <h5 class="font-bold text-slate-800">Diseño de Firmas Limpias</h5>
-                        <p class="text-sm text-slate-500 mt-1">
-                            Aprenderás a estructurar e identificar parámetros inequívocos para evitar la ambigüedad en tiempo de compilación (<em>Ambiguous Compile-Time Errors</em>).
-                        </p>
-                    </div>
-                </div>
-                <div class="flex gap-4">
-                    <div class="w-12 h-12 rounded-full bg-[#003366] text-white flex items-center justify-center shrink-0 font-black shadow-md">2</div>
-                    <div>
-                        <h5 class="font-bold text-slate-800">Polimorfismo Estático Robusto</h5>
-                        <p class="text-sm text-slate-500 mt-1">
-                            Aplicarás la sobrecarga combinada con variables instanciadas dinámicamente en el proyecto para optimizar las rutinas matemáticas del sistema interactivo[cite: 10, 18].
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
+// Con arreglos se extrae por posición
+const [primero, segundo] = ['HTML', 'CSS', 'JS'];
 
+// Spread (...): copiar y combinar sin modificar el original
+const ofertado = { ...producto, precio: 4800 };   // copia con precio nuevo
+const lenguajes = [...['HTML', 'CSS'], 'JS'];      // ['HTML', 'CSS', 'JS']
+
+// Desestructurar directamente en los parámetros
+const etiqueta = ({ nombre, precio }) => \`\${nombre}: Bs. \${precio}\`;
+console.log(etiqueta(ofertado));  // Laptop: Bs. 4800`)}
+    ${ui.tip('Spread crea una <strong>copia nueva</strong>. Esto es clave en los frameworks reactivos: en lugar de modificar el objeto original, se crea uno nuevo con los cambios.')}
+`) +
+
+s('Arrays', 'Los 4 métodos que debes dominar', `
+    ${ui.lead('En lugar de escribir bucles a mano, los arreglos tienen métodos que expresan <em>qué</em> quieres hacer.')}
+    ${ui.code(`
+const productos = [
+  { nombre: 'Mouse',    precio: 80,   categoria: 'accesorios' },
+  { nombre: 'Monitor',  precio: 1500, categoria: 'pantallas'  },
+  { nombre: 'Teclado',  precio: 220,  categoria: 'accesorios' },
+  { nombre: 'Laptop',   precio: 5200, categoria: 'equipos'    }
+];
+
+// map → transforma CADA elemento (mismo tamaño)
+const nombres = productos.map(p => p.nombre);
+// ['Mouse', 'Monitor', 'Teclado', 'Laptop']
+
+// filter → se queda con los que cumplen la condición
+const accesorios = productos.filter(p => p.categoria === 'accesorios');
+// [{ Mouse }, { Teclado }]
+
+// find → devuelve el PRIMERO que cumple (o undefined)
+const caro = productos.find(p => p.precio > 1000);
+// { nombre: 'Monitor', ... }
+
+// reduce → acumula todo en un solo valor
+const total = productos.reduce((suma, p) => suma + p.precio, 0);
+// 7000`)}
+    ${ui.tabla(['Método', 'Devuelve', 'Pregunta que responde'], [
+        ['<code>map()</code>', 'Arreglo del mismo tamaño', '¿Cómo transformo cada elemento?'],
+        ['<code>filter()</code>', 'Arreglo igual o más pequeño', '¿Cuáles cumplen la condición?'],
+        ['<code>find()</code>', 'Un elemento o <code>undefined</code>', '¿Cuál es el primero que cumple?'],
+        ['<code>reduce()</code>', 'Un solo valor', '¿Cómo resumo todo en un resultado?'],
+        ['<code>some()</code> / <code>every()</code>', '<code>true</code> / <code>false</code>', '¿Alguno / todos cumplen?']
+    ])}
+    ${ui.quiz('¿Cómo obtienes los nombres de los productos que cuestan menos de Bs. 500?', '<p>Encadenando métodos:</p><code>productos.filter(p =&gt; p.precio &lt; 500).map(p =&gt; p.nombre)</code><p class="mt-2">Resultado: <code>[\'Mouse\', \'Teclado\']</code></p>')}
+`) +
+
+s('POO en JS', 'Clases ES6: fábricas de objetos', `
+    ${ui.lead('Cuando necesitas muchos objetos con la misma forma, una clase funciona como molde.')}
+    ${ui.code(`
+class Producto {
+  #stock;  // campo privado (no accesible desde fuera)
+
+  constructor(nombre, precio, stock = 0) {
+    this.nombre = nombre;
+    this.precio = precio;
+    this.#stock = stock;
+  }
+
+  vender(cantidad) {
+    if (cantidad > this.#stock) throw new Error('Stock insuficiente');
+    this.#stock -= cantidad;
+    return this.precio * cantidad;
+  }
+
+  get disponible() { return this.#stock > 0; }
+}
+
+class ProductoDigital extends Producto {
+  constructor(nombre, precio, url) {
+    super(nombre, precio, Infinity);  // stock ilimitado
+    this.url = url;
+  }
+}
+
+const curso = new ProductoDigital('Curso de Vue', 350, 'https://...');
+console.log(curso.vender(2));   // 700
+console.log(curso.disponible);  // true`)}
+    ${ui.tip('En Diseño Web II usarás más objetos literales y arreglos que clases, porque Vue y las APIs trabajan con datos simples. Las clases son útiles para servicios o lógica de negocio.')}
+`) +
+
+s('Intercambio de datos', 'JSON y localStorage', `
+    ${ui.lead('JSON (JavaScript Object Notation) es texto con forma de objeto. Es el formato con el que las APIs envían y reciben información.')}
+    <div class="grid md:grid-cols-2 gap-4">
+        ${ui.code(`
+{
+  "id": 1,
+  "nombre": "Laptop",
+  "precio": 5200,
+  "enStock": true,
+  "etiquetas": ["oferta", "nuevo"]
+}`, 'producto.json', 'json')}
+        <div class="space-y-3 text-sm">
+            <p class="font-bold text-[#003366]">Reglas de JSON:</p>
+            <p>✅ Las claves van <strong>siempre</strong> entre comillas dobles.</p>
+            <p>✅ Admite texto, números, booleanos, <code>null</code>, arreglos y objetos.</p>
+            <p>❌ No admite funciones, <code>undefined</code> ni comentarios.</p>
+            <p>❌ No admite comas al final del último elemento.</p>
+        </div>
     </div>
-</div>
-`;
+    ${ui.code(`
+const carrito = [{ id: 1, nombre: 'Laptop', cantidad: 1 }];
+
+// Objeto → texto JSON (para enviar o guardar)
+const texto = JSON.stringify(carrito);
+localStorage.setItem('carrito', texto);
+
+// Texto JSON → objeto (al leer)
+const guardado = JSON.parse(localStorage.getItem('carrito')) ?? [];
+console.log(guardado[0].nombre);  // Laptop`)}
+    ${ui.warn('<code>localStorage</code> solo guarda texto. Si guardas un objeto sin <code>JSON.stringify</code>, se almacenará el texto inútil <code>"[object Object]"</code>.')}
+`) +
+
+ui.reto({
+    titulo: 'Carrito de compras persistente',
+    descripcion: 'Modela el carrito de una tienda local usando solo objetos, arreglos y JSON (sin HTML todavía; todo en consola).',
+    pasos: [
+        'Crea un arreglo <code>catalogo</code> con al menos 6 productos (<code>id</code>, <code>nombre</code>, <code>precio</code>, <code>categoria</code>).',
+        'Escribe <code>agregarAlCarrito(id, cantidad)</code>: usa <code>find</code> y, si el producto ya está en el carrito, suma la cantidad.',
+        'Escribe <code>calcularTotal()</code> con <code>reduce</code>.',
+        'Lista con <code>filter</code> + <code>map</code> los productos de una categoría.',
+        'Guarda el carrito en <code>localStorage</code> y recupéralo al recargar la página.'
+    ],
+    extra: 'Agrupa los productos por categoría con <code>reduce</code>, obteniendo un objeto como <code>{ accesorios: [...], equipos: [...] }</code>.'
+}) +
+
+ui.resumen([
+    'Los objetos agrupan datos en pares clave–valor; se acceden con <code>.</code> o <code>[ ]</code>.',
+    '<code>this</code> apunta al objeto dueño del método; las funciones flecha no tienen <code>this</code> propio.',
+    'Desestructuración y spread (<code>...</code>) permiten extraer y copiar datos sin mutarlos.',
+    '<code>map</code>, <code>filter</code>, <code>find</code> y <code>reduce</code> reemplazan la mayoría de los bucles.',
+    'Las clases ES6 (<code>class</code>, <code>extends</code>, <code>#privado</code>) son moldes de objetos.',
+    'JSON es el formato de las APIs: <code>JSON.stringify</code> para enviar y <code>JSON.parse</code> para leer.'
+])
+);
+})();
