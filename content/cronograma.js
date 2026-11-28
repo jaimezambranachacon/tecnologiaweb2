@@ -9,6 +9,33 @@ const CRONO_CRITERIOS = [
     { n: 3, peso: 40, texto: 'Diseña páginas web dinámicas e interactivas utilizando formularios javascript y características de HTML5 - CSS3.', detalle: 'Entregable final 02: conocimiento (20), exposición (15) y test final del 23/12 (5).' }
 ];
 
+// Proyecto formativo del módulo (se muestra al inicio de la página)
+const CRONO_PROYECTO = {
+    titulo: 'Web Viva con IA',
+    subtitulo: 'Aplicaciones web interactivas para organizaciones de Santa Cruz, construidas con herramientas de inteligencia artificial y criterio de ingeniero.',
+    problema: [
+        'En Santa Cruz de la Sierra, gran parte de los pequeños comercios, clínicas, unidades educativas, emprendimientos y asociaciones dependen de un sitio web estático que nadie actualiza, de una página de Facebook o de un número de WhatsApp. El cliente no puede buscar en un catálogo, filtrar por precio o categoría, consultar disponibilidad ni registrar un pedido o una reserva por su cuenta. Toda la atención se resuelve de forma manual, mensaje por mensaje, lo que satura al personal, genera respuestas tardías, información desactualizada y la pérdida de clientes que buscan una respuesta inmediata.',
+        'Al mismo tiempo, la forma de construir software cambió. Herramientas como ChatGPT, Claude, Gemini, GitHub Copilot, v0 o los asistentes de Figma permiten generar interfaces, código, datos de prueba y documentación en minutos. Sin embargo, muchos estudiantes y desarrolladores las usan sin método: copian código que no entienden, no verifican si funciona ni si es seguro, no citan su origen, exponen datos sensibles en los prompts y terminan con proyectos difíciles de mantener o que no pueden defender. La IA se convierte en un atajo que reemplaza el aprendizaje en lugar de potenciarlo.',
+        'El problema, entonces, es doble: las organizaciones locales no cuentan con aplicaciones web interactivas que respondan a sus usuarios en tiempo real, y los futuros ingenieros no tienen una metodología clara para usar la inteligencia artificial de manera crítica, verificable y ética dentro del proceso de desarrollo frontend.'
+    ],
+    proposito: 'Diseñar, desarrollar y publicar una SPA en Vue.js para una organización real de nuestro medio, que consuma una API REST con Axios, integrando herramientas de IA en cada fase del desarrollo y documentando de forma rigurosa cómo se usaron, qué se verificó y qué se corrigió.',
+    fases: [
+        ['1. Análisis y requerimientos', 'ChatGPT · Claude · Gemini', 'Entrevista simulada al cliente, historias de usuario y lista de requerimientos.'],
+        ['2. Prototipo de interfaz', 'Figma AI · v0 · Uizard', 'Wireframes y mockups a partir de una descripción; ajuste manual al branding.'],
+        ['3. Desarrollo de código', 'GitHub Copilot · Claude · Cursor', 'Componentes Vue, lógica de eventos y consumo de la API con Axios.'],
+        ['4. Datos y API', 'ChatGPT · Mockaroo · JSON Server', 'Generación de datos de prueba realistas y simulación de la API REST.'],
+        ['5. Depuración y pruebas', 'Asistentes de IA · Lighthouse', 'Explicación de errores, casos de prueba y mejoras de accesibilidad y rendimiento.'],
+        ['6. Documentación y exposición', 'Claude · Gamma · NotebookLM', 'Redacción técnica del informe, README y apoyo para las diapositivas.']
+    ],
+    investigacion: [
+        'Bitácora de IA: tabla con fase, herramienta, prompt principal, resultado obtenido y qué se modificó o corrigió a mano.',
+        'Comparativa de al menos dos herramientas de IA usadas para la misma tarea (ventajas, limitaciones, precisión).',
+        'Verificación: cómo comprobaron que el código generado funciona y es seguro (pruebas, revisión línea por línea, Lighthouse).',
+        'Ética y buenas prácticas: datos que no se deben compartir con la IA, licencias, citación del uso de IA y riesgos de dependencia.',
+        'Reflexión: qué aportó la IA al proyecto, qué no pudo resolver y qué aprendió el equipo que no habría aprendido solo copiando.'
+    ]
+};
+
 const CRONO_DIAS = [
     { f: 'Mar 01/12', u: 'U1', tema: 'Presentación y JavaScript moderno', det: 'Normas, proyecto formativo, equipos. let/const, arrow functions y template literals.', act: 'Se publica Actividad 01' },
     { f: 'Mié 02/12', u: 'U1', tema: 'ES6+ en la práctica', det: 'Destructuring, spread/rest, módulos import/export. Repositorio en GitHub.' },
@@ -162,7 +189,7 @@ const CRONO_ACTIVIDADES = [
         objetivo: 'Entregar la SPA del proyecto formativo conectada a una API REST y publicada en la nube, documentada en un informe técnico.',
         consigna: [
             'Proyecto: SPA en Vue.js (Vite) para una organización real, organizada en componentes, que consuma una API REST con Axios (pública o simulada con JSON Server) y esté publicada en Netlify, Vercel o GitHub Pages.',
-            'Informe en PDF (máximo 15 páginas): carátula, organización y problema, objetivos, requerimientos, wireframes/mockups (Figma), estructura de componentes, endpoints consumidos (método, ruta, ejemplo), capturas de cada vista, resultado de Lighthouse, conclusiones, reflexión metacognitiva y bibliografía en APA.',
+            'Informe en PDF (máximo 15 páginas): carátula, organización y problema, objetivos, requerimientos, wireframes/mockups (Figma), estructura de componentes, endpoints consumidos (método, ruta, ejemplo), capturas de cada vista, resultado de Lighthouse, investigación sobre el uso de herramientas de IA (bitácora de IA, comparativa, verificación, ética y reflexión), conclusiones, reflexión metacognitiva y bibliografía en APA.',
             'Todos los integrantes deben tener commits en el repositorio.',
             'Se califica con dos indicadores: Informe (15 pts) y Proyecto final (15 pts).'
         ],
@@ -289,7 +316,7 @@ function cronoFormato(a) {
     return { ext: '.pdf', nombre: 'EF02_Apellido_Nombre.pdf' };
 }
 
-const CRONO_AVISO_PLAZO = 'Respeta la fecha y hora de entrega. Una entrega con retraso tendrá un descuento del 50 % del puntaje, y pasadas 24 horas de la fecha límite ya no se recibirá. Solo se acepta el formato indicado; un archivo en otro formato no se califica.';
+const CRONO_AVISO_PLAZO = 'Respeta la fecha de entrega. Una entrega con retraso tendrá un descuento del 50 % del puntaje, y pasadas 24 horas de la fecha límite ya no se recibirá. Solo se acepta el formato indicado; un archivo en otro formato no se califica.';
 
 function cronoEsc(t) {
     return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -377,7 +404,7 @@ ${total ? `<tr><td style="${MD.tdTot}">Total</td><td style="${MD.tdN}">${total}<
         ['Modalidad', a.modo],
         ['Puntaje', a.pts + ' pts'],
         ['Criterio', `${a.crit} (${crit.peso} %)`],
-        ['Fecha', a.fecha + (a.n !== 9 ? ', hasta las 23:59' : '')]
+        ['Fecha', a.fecha]
     ];
 
     return `<div style="${MD.caja}">
@@ -574,7 +601,7 @@ function cronoVistaActividad(a) {
             <span class="ml-auto text-3xl font-black text-[#003366]">${a.pts}<span class="text-sm text-slate-400"> pts</span></span>
         </div>
         <h3 class="text-2xl md:text-3xl font-black text-[#003366] tracking-tight">${a.titulo}</h3>
-        <p class="text-sm font-bold text-[#00aaff] mt-1"><i class="far fa-calendar"></i> ${a.fecha}${a.n !== 9 ? ' · hasta las 23:59' : ''}</p>
+        <p class="text-sm font-bold text-[#00aaff] mt-1"><i class="far fa-calendar"></i> ${a.fecha}</p>
 
         <div class="flex items-center gap-2 mt-5 p-3 rounded-xl bg-slate-50 border border-slate-100">
             <code class="text-xs text-slate-600 flex-1 break-words">${cronoTituloMoodle(a)}</code>
@@ -615,6 +642,41 @@ const pag_cronograma = `
             Cada actividad tiene un botón para copiar su código HTML y pegarlo en Moodle (vista código HTML).
         </p>
     </header>
+
+    <!-- Proyecto formativo -->
+    <section class="max-w-5xl mb-16 rounded-[2.5rem] overflow-hidden border border-slate-200">
+        <div class="bg-gradient-to-br from-[#003366] to-[#004a8c] p-8 md:p-12 text-white relative overflow-hidden">
+            <p class="text-xs font-black uppercase tracking-[0.4em] text-[#00aaff] mb-3">Proyecto formativo del módulo</p>
+            <h2 class="text-4xl md:text-6xl font-black tracking-tighter leading-none">${CRONO_PROYECTO.titulo}</h2>
+            <p class="text-lg md:text-xl text-blue-100 mt-4 max-w-3xl">${CRONO_PROYECTO.subtitulo}</p>
+            <i class="fas fa-wand-magic-sparkles absolute -right-6 -bottom-8 text-white/5 text-[12rem]"></i>
+        </div>
+        <div class="p-6 md:p-12 bg-white space-y-10">
+            <div>
+                <p class="font-black text-[#003366] uppercase text-sm mb-3"><i class="fas fa-triangle-exclamation text-[#00aaff]"></i> Problema de contexto</p>
+                <div class="space-y-4 text-slate-600 leading-relaxed">${CRONO_PROYECTO.problema.map(p => `<p>${p}</p>`).join('')}</div>
+            </div>
+            <div class="p-6 rounded-2xl bg-sky-50 border-l-4 border-[#00aaff]">
+                <p class="font-black text-[#003366] uppercase text-sm mb-2">Propósito</p>
+                <p class="text-slate-700 leading-relaxed">${CRONO_PROYECTO.proposito}</p>
+            </div>
+            <div>
+                <p class="font-black text-[#003366] uppercase text-sm mb-4"><i class="fas fa-robot text-[#00aaff]"></i> Herramientas de IA por fase</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    ${CRONO_PROYECTO.fases.map(f => `
+                    <div class="p-4 rounded-2xl border border-slate-200">
+                        <p class="font-black text-[#003366] text-sm">${f[0]}</p>
+                        <p class="text-xs font-bold text-[#00aaff] mt-1">${f[1]}</p>
+                        <p class="text-sm text-slate-500 mt-1">${f[2]}</p>
+                    </div>`).join('')}
+                </div>
+            </div>
+            <div class="p-6 rounded-2xl bg-[#003366] text-white">
+                <p class="font-black uppercase text-sm mb-3 text-[#00aaff]"><i class="fas fa-magnifying-glass"></i> Investigación obligatoria en el informe</p>
+                <ol class="list-decimal pl-5 space-y-2 text-blue-100 text-sm">${CRONO_PROYECTO.investigacion.map(i => `<li>${i}</li>`).join('')}</ol>
+            </div>
+        </div>
+    </section>
 
     <!-- Criterios -->
     <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-16 max-w-5xl">
