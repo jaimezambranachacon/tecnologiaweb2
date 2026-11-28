@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maleta · Diseño Web II</title>
+    <!-- Galería de bloques para Moodle. Cada COPIAR copia un iframe que apunta a bloque.html o actividad.html.
+         El contenido se edita en content/maleta.js y content/cronograma.js. -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root { --navy: #003366; --sky: #00aaff; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f0f2f5; font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; }
+        header { background: var(--navy); color: #fff; padding: 36px 24px; border-bottom: 6px solid var(--sky); }
+        header .wrap, main { max-width: 1000px; margin: 0 auto; }
+        header small { color: var(--sky); font-weight: 800; letter-spacing: 3px; text-transform: uppercase; font-size: 12px; }
+        header h1 { margin: 6px 0 8px; font-size: 40px; letter-spacing: -1px; }
+        header p { margin: 0; opacity: .85; max-width: 720px; line-height: 1.5; }
+        main { padding: 28px 16px 60px; }
+        nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+        nav a { background: #fff; color: var(--navy); border: 1px solid #d6dee6; padding: 8px 14px; border-radius: 30px; text-decoration: none; font-weight: 700; font-size: 13px; }
+        nav a:hover { border-color: var(--sky); color: var(--sky); }
+        h2 { color: var(--navy); font-size: 22px; margin: 34px 0 14px; padding-left: 12px; border-left: 5px solid var(--sky); }
+        .card { background: #fff; border-radius: 15px; margin-bottom: 26px; box-shadow: 0 4px 12px rgba(0,0,0,.08); overflow: hidden; border: 1px solid #e1e4e8; }
+        .label { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #f1f3f5; padding: 10px 18px; font-size: 13px; font-weight: 800; color: var(--navy); border-bottom: 1px solid #eee; }
+        .label span { color: #64748b; font-weight: 600; font-size: 12px; }
+        .preview { padding: 18px; background: #fafbfc; }
+        .preview iframe { width: 100%; border: 0; display: block; }
+        .code { position: relative; padding: 14px 18px; border-top: 1px solid #eee; background: #fafafa; }
+        .code pre { margin: 0; padding: 14px 130px 14px 14px; background: #fff; border: 1px solid #eee; border-radius: 8px; font-size: 12.5px; color: #d63384; white-space: pre-wrap; word-break: break-all; }
+        .btn { position: absolute; top: 24px; right: 28px; background: var(--navy); color: #fff; border: 0; padding: 9px 16px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
+        .btn:hover { background: var(--sky); }
+        .btn.ok { background: #16a34a; }
+        .tip { background: #fff; border: 1px solid #d6dee6; border-left: 5px solid var(--sky); border-radius: 10px; padding: 14px 16px; font-size: 14px; line-height: 1.5; }
+        @media (max-width: 600px) { header h1 { font-size: 30px; } .code pre { padding-right: 14px; padding-top: 50px; } }
+    </style>
+    <script src="./content/cronograma.js"></script>
+    <script src="./content/maleta.js"></script>
+</head>
+<body>
+    <header>
+        <div class="wrap">
+            <small>Diseño Web II · UPDS</small>
+            <h1><i class="fas fa-briefcase"></i> Maleta para Moodle</h1>
+            <p>Cada bloque se copia como <b>iframe</b>. Pégalo en Moodle con el botón &lt;/&gt; (código HTML). Si cambias el contenido en el repositorio y haces push, Moodle se actualiza solo.</p>
+        </div>
+    </header>
+    <main>
+        <nav id="nav"></nav>
+        <div class="tip"><i class="fas fa-pen" style="color:var(--sky)"></i> Para editar: botones y portada en <b>content/maleta.js</b>; actividades en <b>content/cronograma.js</b>.</div>
+        <div id="app"></div>
+    </main>
+
+    <script>
+        // URL pública para los iframes (si abres esta página desde la web se usa esa misma dirección)
+        var BASE = /^https?:/.test(location.protocol) ? location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, '') : MALETA_URL;
+
+        function iframeCode(src, alto, titulo, ancho) {
+            return '<iframe src="' + BASE + src + '" title="' + titulo + '" style="display:block;margin:0 auto;width:100%;max-width:' + ancho + 'px;height:' + alto + 'px;border:0;" loading="lazy"></iframe>';
+        }
+        function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+        // Bloques de la maleta + actividades del cronograma
+        var items = MALETA_BLOQUES.map(function (b) {
+            return { grupo: b.grupo, nombre: b.nombre, src: 'bloque.html?b=' + b.id, alto: b.alto, ancho: b.ancho || 600 };
+        });
+        CRONO_ACTIVIDADES.forEach(function (a) {
+            items.push({ grupo: 'Actividades', nombre: a.n + '. ' + cronoTipo(a) + ': ' + a.titulo, src: 'actividad.html?n=' + a.n, alto: CRONO_ALTO_IFRAME[a.n] || 1400, ancho: 920 });
+        });
+
+        var app = document.getElementById('app'), nav = document.getElementById('nav'), grupoActual = '';
+        items.forEach(function (it, i) {
+            if (it.grupo !== grupoActual) {
+                grupoActual = it.grupo;
+                var gid = 'g-' + grupoActual.toLowerCase();
+                app.insertAdjacentHTML('beforeend', '<h2 id="' + gid + '">' + grupoActual + '</h2>');
+                nav.insertAdjacentHTML('beforeend', '<a href="#' + gid + '">' + grupoActual + '</a>');
+            }
+            var code = iframeCode(it.src, it.alto, it.nombre, it.ancho);
+            // La vista previa usa ruta relativa para que también funcione abriendo el archivo en tu PC
+            var alto = Math.min(it.alto, 520);
+            app.insertAdjacentHTML('beforeend',
+                '<div class="card">' +
+                    '<div class="label">' + it.nombre + '<span>alto ' + it.alto + ' px</span></div>' +
+                    '<div class="preview"><iframe src="' + it.src + '" style="height:' + alto + 'px;max-width:' + it.ancho + 'px;margin:0 auto" loading="lazy"></iframe></div>' +
+                    '<div class="code"><button class="btn" onclick="copiar(this,' + i + ')"><i class="fas fa-copy"></i> COPIAR IFRAME</button><pre id="code-' + i + '">' + esc(code) + '</pre></div>' +
+                '</div>');
+        });
+
+        function copiar(btn, i) {
+            var texto = document.getElementById('code-' + i).innerText;
+            var ok = function () {
+                var prev = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> ¡COPIADO!';
+                btn.classList.add('ok');
+                setTimeout(function () { btn.innerHTML = prev; btn.classList.remove('ok'); }, 1800);
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(texto).then(ok);
+            } else {
+                var ta = document.createElement('textarea');
+                ta.value = texto; document.body.appendChild(ta); ta.select();
+                document.execCommand('copy'); document.body.removeChild(ta); ok();
+            }
+        }
+    </script>
+</body>
+</html>

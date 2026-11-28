@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloque · Diseño Web II</title>
+    <!-- Muestra UN bloque de la maleta para incrustarlo en Moodle con un iframe.
+         Uso: bloque.html?b=normas   (los id están en content/maleta.js) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        html, body { margin: 0; padding: 0; background: transparent; }
+        body { padding: 6px; font-family: Arial, Helvetica, sans-serif; }
+        a { transition: transform .15s, box-shadow .15s; }
+        a:hover { transform: translateY(-2px); }
+        .error { color: #b91c1c; font-size: 15px; }
+    </style>
+    <script src="./content/cronograma.js"></script>
+    <script src="./content/maleta.js"></script>
+</head>
+<body>
+    <div id="bloque"></div>
+    <script>
+        (function () {
+            var id = new URLSearchParams(location.search).get('b');
+            var b = MALETA_BLOQUES.find(function (x) { return x.id === id; });
+            var box = document.getElementById('bloque');
+            if (!b) { box.innerHTML = '<p class="error">Bloque no encontrado: ' + (id || '(sin id)') + '</p>'; return; }
+            document.title = b.nombre;
+            box.innerHTML = b.html();
+        })();
+    </script>
+</body>
+</html>

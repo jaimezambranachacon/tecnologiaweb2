@@ -14,9 +14,7 @@ const CRONO_PROYECTO = {
     titulo: 'Web Viva con IA',
     subtitulo: 'Aplicaciones web interactivas para organizaciones de Santa Cruz, construidas con herramientas de inteligencia artificial y criterio de ingeniero.',
     problema: [
-        'En Santa Cruz de la Sierra, gran parte de los pequeños comercios, clínicas, unidades educativas, emprendimientos y asociaciones dependen de un sitio web estático que nadie actualiza, de una página de Facebook o de un número de WhatsApp. El cliente no puede buscar en un catálogo, filtrar por precio o categoría, consultar disponibilidad ni registrar un pedido o una reserva por su cuenta. Toda la atención se resuelve de forma manual, mensaje por mensaje, lo que satura al personal, genera respuestas tardías, información desactualizada y la pérdida de clientes que buscan una respuesta inmediata.',
-        'Al mismo tiempo, la forma de construir software cambió. Herramientas como ChatGPT, Claude, Gemini, GitHub Copilot, v0 o los asistentes de Figma permiten generar interfaces, código, datos de prueba y documentación en minutos. Sin embargo, muchos estudiantes y desarrolladores las usan sin método: copian código que no entienden, no verifican si funciona ni si es seguro, no citan su origen, exponen datos sensibles en los prompts y terminan con proyectos difíciles de mantener o que no pueden defender. La IA se convierte en un atajo que reemplaza el aprendizaje en lugar de potenciarlo.',
-        'El problema, entonces, es doble: las organizaciones locales no cuentan con aplicaciones web interactivas que respondan a sus usuarios en tiempo real, y los futuros ingenieros no tienen una metodología clara para usar la inteligencia artificial de manera crítica, verificable y ética dentro del proceso de desarrollo frontend.'
+        'En Santa Cruz, muchos comercios, clínicas, colegios y emprendimientos dependen de sitios estáticos, Facebook o WhatsApp: el cliente no puede buscar, filtrar ni reservar, y toda la atención es manual y lenta. A la vez, estudiantes y desarrolladores usan herramientas de IA sin método, copiando código que no entienden ni verifican. Se necesitan aplicaciones web interactivas que respondan en tiempo real, construidas con IA de forma crítica, verificable y ética.'
     ],
     proposito: 'Diseñar, desarrollar y publicar una SPA en Vue.js para una organización real de nuestro medio, que consuma una API REST con Axios, integrando herramientas de IA en cada fase del desarrollo y documentando de forma rigurosa cómo se usaron, qué se verificó y qué se corrigió.',
     fases: [
@@ -471,7 +469,7 @@ const CRONO_ALTO_IFRAME = { 1: 1350, 2: 1300, 3: 1250, 4: 1300, 5: 1300, 6: 1050
 
 function cronoIframe(n) {
     const base = /^https?:/.test(location.protocol) ? location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, '') : CRONO_URL_PUBLICA;
-    return `<iframe src="${base}actividad.html?n=${n}" title="Actividad ${n}" style="width:100%;max-width:920px;height:${CRONO_ALTO_IFRAME[n] || 1400}px;border:0;" loading="lazy"></iframe>`;
+    return `<iframe src="${base}actividad.html?n=${n}" title="Actividad ${n}" style="display:block;margin:0 auto;width:100%;max-width:920px;height:${CRONO_ALTO_IFRAME[n] || 1400}px;border:0;" loading="lazy"></iframe>`;
 }
 
 function copiarIframe(n, btn) {
