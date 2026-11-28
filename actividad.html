@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad · Diseño Web II</title>
+    <!-- Muestra UNA sola actividad del cronograma para incrustarla en Moodle con un iframe.
+         Uso: actividad.html?n=7   (n = número de actividad, 1 a 9)
+         El contenido sale de content/cronograma.js: si cambias ahí y haces push, Moodle se actualiza solo. -->
+    <style>
+        html, body { margin: 0; padding: 0; background: #ffffff; }
+        body { padding: 4px; font-family: Arial, Helvetica, sans-serif; }
+        .error { color: #b91c1c; font-size: 15px; padding: 16px; }
+    </style>
+    <script src="./content/cronograma.js"></script>
+</head>
+<body>
+    <div id="actividad"></div>
+    <script>
+        (function () {
+            var n = parseInt(new URLSearchParams(location.search).get('n'), 10);
+            var a = (typeof CRONO_ACTIVIDADES !== 'undefined') ? CRONO_ACTIVIDADES.find(function (x) { return x.n === n; }) : null;
+            var box = document.getElementById('actividad');
+            if (!a) {
+                box.innerHTML = '<p class="error">Actividad no encontrada. Usa actividad.html?n=1 a n=9.</p>';
+                return;
+            }
+            document.title = cronoTipo(a) + ' · ' + a.titulo;
+            box.innerHTML = cronoMoodleHTML(a);
+        })();
+    </script>
+</body>
+</html>
