@@ -8,7 +8,7 @@ const MALETA_URL = 'https://jaimezambranachacon.github.io/tecnologiaweb2/';
 
 // Enlaces generales: cámbialos aquí una sola vez
 const MALETA_LINKS = {
-    whatsappGrupo: 'TU_LINK_GRUPO_WHATSAPP',
+    whatsappGrupo: 'https://chat.whatsapp.com/G7OqaHBUYOCCMFi7YS8QC2',
     whatsappDocente: 'https://wa.me/59172390001',
     perfilDocente: 'https://slides.com/jaimezambranachacon/bold/fullscreen',
     facebook: 'https://www.facebook.com/zambranachaconjaime',

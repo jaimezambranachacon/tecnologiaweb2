@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "cmd",
+      "args": ["/c", "C:\\laragon\\bin\\nodejs\\node-v22.21.1-win-x64\\npx.cmd", "-y", "@playwright/mcp@latest"],
+      "env": {
+        "PATH": "C:\\laragon\\bin\\nodejs\\node-v22.21.1-win-x64;${PATH}"
+      }
+    }
+  }
+}
